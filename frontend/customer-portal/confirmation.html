@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Confirmed — Q-NOT</title>
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/marketing.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="home.html" class="logo"><span class="logo-dot"></span>Q-NOT</a>
+    <div class="avatar">CE</div>
+  </div>
+</nav>
+
+<section class="section" style="padding-top:48px;">
+  <div class="container" style="max-width:480px;">
+
+    <div class="card card-pad" style="text-align:center;">
+      <div style="width:52px; height:52px; border-radius:50%; background:var(--mint); color:var(--teal-deep); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:26px; height:26px;"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h3 style="font-size:1.3rem;">Appointment confirmed</h3>
+      <p style="font-size:0.88rem; margin-top:6px;">A confirmation has been sent via WhatsApp and email.</p>
+
+      <div style="width:150px; height:150px; margin:24px auto; background:repeating-conic-gradient(var(--ink) 0% 25%, transparent 0% 50%) 0 0/20px 20px; border-radius:12px; border:1px solid var(--line);"></div>
+
+      <div class="flex-col gap-8" style="text-align:left; background:var(--bg); border-radius:var(--radius-sm); padding:16px; margin-top:8px;">
+        <div class="flex justify-between"><span class="text-mute" style="font-size:0.82rem;">Appointment ID</span><strong style="font-size:0.85rem;">QN-1048</strong></div>
+        <div class="flex justify-between"><span class="text-mute" style="font-size:0.82rem;">Service</span><strong style="font-size:0.85rem;">Blood Test</strong></div>
+        <div class="flex justify-between"><span class="text-mute" style="font-size:0.82rem;">Date</span><strong style="font-size:0.85rem;">July 24, 2026</strong></div>
+        <div class="flex justify-between"><span class="text-mute" style="font-size:0.82rem;">Time</span><strong style="font-size:0.85rem;">10:30 AM</strong></div>
+        <div class="flex justify-between"><span class="text-mute" style="font-size:0.82rem;">Branch</span><strong style="font-size:0.85rem;">Bodija Branch, Ibadan</strong></div>
+      </div>
+
+      <div class="flex-col gap-8" style="margin-top:20px;">
+        <button class="btn btn-primary btn-block" onclick="simulateAction('Added to calendar')">Add to Calendar</button>
+        <a href="queue-tracking.html" class="btn btn-secondary btn-block">Track Live Queue</a>
+        <a href="home.html" class="btn btn-ghost btn-block">Back to Home</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book appointment · Q-NOT</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/customer.css">
+</head>
+<body>
+
+<nav class="cust-nav">
+  <a href="../index.html" class="logo" style="font-weight:700;display:flex;gap:8px;align-items:center;"><span style="width:9px;height:9px;border-radius:50%;background:var(--teal);display:inline-block"></span>Q-NOT</a>
+  <div class="cust-tabs"><a class="" href="customer-search.html">Search</a>
+<a class="active" href="customer-booking.html">Book / Queue</a>
+<a class="" href="customer-queue.html">Live Queue</a></div>
+  <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+</nav>
+<div class="container" style="padding:30px 24px;max-width:760px;">
+  <a href="customer-search.html" class="muted" style="font-size:13px;">&larr; Back to search</a>
+  <h1 style="font-size:22px;margin-top:10px;">ABC Diagnostic Centre</h1>
+  <p class="muted" style="font-size:14px;">Ibadan, Oyo &middot; Mon–Sat, 8:00 AM – 6:00 PM &middot; Avg wait 12 min</p>
+
+  <div class="card" style="margin-top:20px;">
+    <h3 style="font-size:15px;margin-bottom:14px;">1. Choose a service</h3>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr);">
+      <label class="card" style="cursor:pointer;"><input type="radio" name="svc" checked style="width:auto;display:inline;margin-right:8px;">Blood Test <span class="muted" style="font-size:12px;display:block;margin-top:4px;">15 min &middot; ₦5,000</span></label>
+      <label class="card" style="cursor:pointer;"><input type="radio" name="svc" style="width:auto;display:inline;margin-right:8px;">MRI Scan <span class="muted" style="font-size:12px;display:block;margin-top:4px;">45 min &middot; ₦45,000</span></label>
+      <label class="card" style="cursor:pointer;"><input type="radio" name="svc" style="width:auto;display:inline;margin-right:8px;">Consultation <span class="muted" style="font-size:12px;display:block;margin-top:4px;">20 min &middot; ₦8,000</span></label>
+      <label class="card" style="cursor:pointer;"><input type="radio" name="svc" style="width:auto;display:inline;margin-right:8px;">Ultrasound <span class="muted" style="font-size:12px;display:block;margin-top:4px;">25 min &middot; ₦12,000</span></label>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h3 style="font-size:15px;margin-bottom:14px;">2. Choose date &amp; time</h3>
+    <div class="row wrap" style="gap:10px;">
+      <div class="field" style="flex:1;min-width:160px;"><label>Date</label><input type="date" value="2026-07-23"></div>
+      <div class="field" style="flex:1;min-width:160px;"><label>Time</label>
+        <select><option>9:00 AM</option><option>9:30 AM</option><option selected>10:00 AM</option><option>10:30 AM</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmBox" style="display:none;" class="card">
+    <span class="pill pill-teal">Confirmed</span>
+    <h3 style="margin-top:12px;">Appointment #QN-48213</h3>
+    <p class="muted" style="font-size:14px;">Blood Test &middot; 23 Jul 2026, 10:00 AM &middot; ABC Diagnostic Centre</p>
+    <div style="width:120px;height:120px;background:var(--mint);border-radius:10px;display:flex;align-items:center;justify-content:center;margin:14px 0;color:var(--teal-deep);font-size:12px;">QR CODE</div>
+    <div class="row" style="gap:10px;">
+      <a href="customer-queue.html" class="btn btn-primary">Track live queue</a>
+      <button class="btn btn-ghost">Add to calendar</button>
+    </div>
+  </div>
+
+  <button id="confirmBtn" class="btn btn-primary" style="margin-top:20px;">Confirm booking</button>
+</div>
+
+<script src="../js/booking.js"></script>
+</body>
+</html>

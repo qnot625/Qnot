@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointments — Q-NOT</title>
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="../index.html" class="logo"><span class="logo-dot"></span>Q-NOT</a>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+      <a href="appointments.html" class="sidebar-link">📅 Appointments</a>
+      <a href="queue.html" class="sidebar-link">🎫 Queues</a>
+      <div class="sidebar-group-label">Manage</div>
+      <a href="analytics.html" class="sidebar-link">📈 Analytics</a>
+      <a href="#" class="sidebar-link">🏢 Staff</a>
+      <a href="#" class="sidebar-link">⚙️ Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">AT</div>
+      <div class="sidebar-footer-info"><strong>Afolabi T.</strong><span>Org Admin</span></div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <h1>Appointments</h1>
+      <div class="app-topbar-actions">
+        <button class="btn btn-secondary btn-sm">Export</button>
+        <button class="btn btn-primary btn-sm">+ New Appointment</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search by customer, ID, or service...">
+      </div>
+      <div class="filter-chips">
+        <span class="chip active">All</span>
+        <span class="chip">Waiting</span>
+        <span class="chip">Serving</span>
+        <span class="chip">Completed</span>
+        <span class="chip">Delayed</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Customer</th><th>Service</th><th>Time</th><th>Assigned Staff</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>QN-1042</td><td>Amaka Obi</td><td class="cell-mute">Blood Test</td><td class="cell-mute">9:00 AM</td><td class="cell-mute">Dr. Femi Ajayi</td><td><span class="badge badge-completed">Completed</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+            <tr><td>QN-1043</td><td>Tunde Bakare</td><td class="cell-mute">MRI Scan</td><td class="cell-mute">9:30 AM</td><td class="cell-mute">Dr. Kemi Balogun</td><td><span class="badge badge-serving">Serving</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+            <tr><td>QN-1044</td><td>Chidinma Eze</td><td class="cell-mute">Consultation</td><td class="cell-mute">10:00 AM</td><td class="cell-mute">Dr. Femi Ajayi</td><td><span class="badge badge-waiting">Waiting</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+            <tr><td>QN-1045</td><td>Bola Adewale</td><td class="cell-mute">Ultrasound</td><td class="cell-mute">10:15 AM</td><td class="cell-mute">Dr. Kemi Balogun</td><td><span class="badge badge-waiting">Waiting</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+            <tr><td>QN-1046</td><td>Ifeoma Nwosu</td><td class="cell-mute">CT Scan</td><td class="cell-mute">10:45 AM</td><td class="cell-mute">Dr. Femi Ajayi</td><td><span class="badge badge-delayed">Delayed</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+            <tr><td>QN-1047</td><td>Segun Alabi</td><td class="cell-mute">Blood Test</td><td class="cell-mute">11:00 AM</td><td class="cell-mute">Dr. Kemi Balogun</td><td><span class="badge badge-waiting">Waiting</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

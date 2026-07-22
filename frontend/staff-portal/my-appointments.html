@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Appointments — Q-NOT Staff</title>
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="../index.html" class="logo"><span class="logo-dot"></span>Q-NOT</a>
+    <nav class="sidebar-nav">
+      <a href="my-appointments.html" class="sidebar-link">📅 My Appointments</a>
+      <a href="current-customer.html" class="sidebar-link">🧑‍⚕️ Current Customer</a>
+      <div class="sidebar-group-label">Other</div>
+      <a href="#" class="sidebar-link">🔔 Notifications</a>
+      <a href="#" class="sidebar-link">📄 Reports</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">FA</div>
+      <div class="sidebar-footer-info"><strong>Dr. Femi Ajayi</strong><span>Consultant</span></div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <div>
+        <h1>Today's Schedule</h1>
+        <p class="text-mute" style="font-size:0.9rem; margin-top:4px;">Wednesday, July 22 · 4 appointments remaining</p>
+      </div>
+      <span class="badge badge-serving">On Duty</span>
+    </div>
+
+    <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="kpi-card"><div class="kpi-label">Appointments Today</div><div class="kpi-value">8</div></div>
+      <div class="kpi-card"><div class="kpi-label">Avg Service Time</div><div class="kpi-value">18 min</div></div>
+      <div class="kpi-card"><div class="kpi-label">Feedback Score</div><div class="kpi-value">4.9</div></div>
+    </div>
+
+    <div class="card">
+      <div class="panel-header" style="padding:20px 20px 0;">
+        <h3>Upcoming</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Customer</th><th>Service</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>9:30 AM</td><td class="cell-mute">Tunde Bakare</td><td class="cell-mute">MRI Scan</td><td><span class="badge badge-serving">Serving</span></td><td><a href="current-customer.html" class="btn btn-ghost btn-sm">Open</a></td></tr>
+            <tr><td>10:00 AM</td><td class="cell-mute">Chidinma Eze</td><td class="cell-mute">Consultation</td><td><span class="badge badge-waiting">Waiting</span></td><td><button class="btn btn-ghost btn-sm">Open</button></td></tr>
+            <tr><td>10:45 AM</td><td class="cell-mute">Ifeoma Nwosu</td><td class="cell-mute">CT Scan</td><td><span class="badge badge-delayed">Delayed</span></td><td><button class="btn btn-ghost btn-sm">Open</button></td></tr>
+            <tr><td>11:15 AM</td><td class="cell-mute">Wale Ogundipe</td><td class="cell-mute">Consultation</td><td><span class="badge badge-waiting">Waiting</span></td><td><button class="btn btn-ghost btn-sm">Open</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel-header" style="margin-top:24px;"><h3>Completed today</h3></div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Customer</th><th>Service</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>9:00 AM</td><td class="cell-mute">Amaka Obi</td><td class="cell-mute">Blood Test</td><td><span class="badge badge-completed">Completed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

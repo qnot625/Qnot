@@ -1,0 +1,270 @@
+/* ============================================
+   MARKETING SITE
+   ============================================ */
+
+.hero {
+  padding: 72px 0 96px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mint);
+  color: var(--teal-deep);
+  padding: 7px 14px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.hero h1 { margin-bottom: 20px; }
+.hero-sub { font-size: 1.15rem; max-width: 480px; margin-bottom: 32px; }
+.hero-ctas { display: flex; gap: 12px; margin-bottom: 40px; }
+
+.hero-trust { display: flex; align-items: center; gap: 20px; font-size: 0.8rem; color: var(--mute); }
+.hero-trust-logos { display: flex; gap: 18px; font-weight: 600; color: var(--ink-soft); }
+
+/* Hero visual: mock live queue card using the rail signature element */
+.hero-visual {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 28px;
+}
+
+.hero-visual-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.hero-visual-header span:first-child { font-weight: 600; font-size: 0.9rem; }
+
+.hero-mini-rail { margin: 28px 0; }
+
+.hero-stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 24px; }
+.hero-stat { background: var(--bg); border-radius: var(--radius-sm); padding: 14px; }
+.hero-stat-val { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; }
+.hero-stat-label { font-size: 0.72rem; color: var(--mute); margin-top: 2px; }
+
+/* ---- Section headers ---- */
+
+.section-head { max-width: 620px; margin-bottom: 48px; }
+.section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+.section-head h2 { margin-top: 12px; }
+.section-head p { margin-top: 14px; font-size: 1.05rem; }
+
+/* ---- Feature / module grids ---- */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.feature-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--mint);
+  color: var(--teal-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.feature-icon svg { width: 20px; height: 20px; }
+
+.feature-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.feature-card p { font-size: 0.9rem; }
+
+/* ---- Industry / solutions cards ---- */
+
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.industry-card {
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.industry-card .eyebrow { font-size: 0.7rem; }
+.industry-card h3 { font-size: 1.05rem; }
+
+/* ---- Logo / integrations strip ---- */
+
+.logo-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--mute);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.integration-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.integration-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.integration-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); margin-left: auto; }
+.integration-dot.off { background: var(--line); }
+
+/* ---- Pricing ---- */
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.price-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+}
+
+.price-card.featured {
+  border: 2px solid var(--teal);
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.price-card.featured::before {
+  content: 'Most popular';
+  position: absolute;
+  top: -13px;
+  left: 28px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+
+.price-plan-name { font-weight: 600; margin-bottom: 6px; }
+.price-value { font-family: var(--font-display); font-size: 2.4rem; font-weight: 600; margin: 12px 0 4px; }
+.price-value span { font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; color: var(--mute); }
+.price-desc { font-size: 0.85rem; margin-bottom: 20px; }
+
+.price-features { list-style: none; margin: 24px 0; display: flex; flex-direction: column; gap: 11px; }
+.price-features li { font-size: 0.87rem; color: var(--ink-soft); display: flex; gap: 10px; align-items: flex-start; }
+.price-features li svg { width: 15px; height: 15px; color: var(--teal); flex-shrink: 0; margin-top: 2px; }
+
+/* ---- Testimonial placeholder ---- */
+
+.testimonial-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+
+.testimonial-quote { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.4; color: var(--ink); margin-bottom: 20px; }
+.testimonial-person { display: flex; align-items: center; gap: 12px; }
+.testimonial-person strong { display: block; font-size: 0.88rem; }
+.testimonial-person span { font-size: 0.8rem; color: var(--mute); }
+
+/* ---- CTA band ---- */
+
+.cta-band {
+  background: var(--ink);
+  border-radius: var(--radius);
+  padding: 64px;
+  text-align: center;
+  color: #fff;
+}
+
+.cta-band h2 { color: #fff; }
+.cta-band p { color: rgba(255,255,255,0.7); margin: 16px 0 32px; }
+.cta-band .btn-secondary { background: transparent; border-color: rgba(255,255,255,0.3); color: #fff; }
+
+/* ---- Simple form (contact/login) ---- */
+
+.form-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 36px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--teal); background: var(--panel); }
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1000px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .feature-grid, .industry-grid { grid-template-columns: repeat(2, 1fr); }
+  .integration-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+}
+
+@media (max-width: 640px) {
+  .feature-grid, .industry-grid, .integration-grid { grid-template-columns: 1fr; }
+  .hero-stat-row { grid-template-columns: 1fr; }
+  .cta-band { padding: 40px 24px; }
+}

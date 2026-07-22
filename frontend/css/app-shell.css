@@ -1,0 +1,14 @@
+.app-shell{display:flex;min-height:100vh}
+.sidebar{width:230px;background:var(--teal-deep);color:#EAF4F0;padding:20px 14px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.sidebar .brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:16px;padding:6px 10px 22px}
+.sidebar .brand .dot{width:9px;height:9px;border-radius:50%;background:#4FE0B4}
+.side-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:14px;color:#CFE7DE}
+.side-link:hover{background:rgba(255,255,255,.06);color:#fff}
+.side-link.active{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.side-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#9FC2B6}
+.side-foot a{display:block;padding:8px 10px;border-radius:8px;color:#CFE7DE}
+.side-foot a:hover{background:rgba(255,255,255,.06);color:#fff}
+.main{flex:1;padding:28px 34px;max-width:100%;overflow-x:hidden}
+.main-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.main-head h1{font-size:22px;margin:0}
+.main-head p.sub{margin:4px 0 0;color:var(--mute);font-size:13px}

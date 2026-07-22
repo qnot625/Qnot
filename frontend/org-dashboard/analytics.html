@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics — Q-NOT</title>
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="../index.html" class="logo"><span class="logo-dot"></span>Q-NOT</a>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+      <a href="appointments.html" class="sidebar-link">📅 Appointments</a>
+      <a href="queue.html" class="sidebar-link">🎫 Queues</a>
+      <div class="sidebar-group-label">Manage</div>
+      <a href="analytics.html" class="sidebar-link">📈 Analytics</a>
+      <a href="#" class="sidebar-link">🏢 Staff</a>
+      <a href="#" class="sidebar-link">⚙️ Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">AT</div>
+      <div class="sidebar-footer-info"><strong>Afolabi T.</strong><span>Org Admin</span></div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <h1>Analytics</h1>
+      <div class="app-topbar-actions">
+        <span class="chip active">This Week</span>
+        <button class="btn btn-secondary btn-sm">Export PDF</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Customer Satisfaction</div><div class="kpi-value">4.8</div><div class="kpi-delta up">↑ 0.2 this month</div></div>
+      <div class="kpi-card"><div class="kpi-label">No-show Rate</div><div class="kpi-value">15%</div><div class="kpi-delta down">↑ 2% vs last month</div></div>
+      <div class="kpi-card"><div class="kpi-label">Busiest Hour</div><div class="kpi-value">10 AM</div><div class="kpi-delta up">Consistent</div></div>
+      <div class="kpi-card"><div class="kpi-label">Top Service</div><div class="kpi-value">Blood Test</div><div class="kpi-delta up">32% of visits</div></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr; gap:16px;">
+      <div class="card card-pad">
+        <div class="panel-header"><h3>Appointments per day</h3></div>
+        <div class="chart-placeholder" data-chart="40,55,48,70,65,90,60"></div>
+      </div>
+      <div class="card card-pad">
+        <div class="panel-header"><h3>Staff performance</h3></div>
+        <div class="flex-col gap-16">
+          <div class="flex justify-between items-center"><span style="font-size:0.88rem;">Dr. Femi Ajayi</span><span style="font-size:0.85rem; font-weight:600;">8 served today</span></div>
+          <div class="flex justify-between items-center"><span style="font-size:0.88rem;">Dr. Kemi Balogun</span><span style="font-size:0.85rem; font-weight:600;">6 served today</span></div>
+          <div class="flex justify-between items-center"><span style="font-size:0.88rem;">Yemi Alade</span><span style="font-size:0.85rem; font-weight:600;">22 checked in</span></div>
+          <div class="flex justify-between items-center"><span style="font-size:0.88rem;">Hassan Bello</span><span style="font-size:0.85rem; font-weight:600;">4 served today</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-header" style="margin-top:28px;">
+      <h3 style="font-size:1.15rem;">AI Insights</h3>
+      <span class="badge badge-serving">Beta</span>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr); gap:16px;">
+      <div class="card card-pad">
+        <span class="eyebrow">Pattern</span>
+        <h3 style="font-size:1rem; margin:10px 0 8px;">Monday mornings are your busiest period</h3>
+        <p style="font-size:0.87rem;">Appointment volume is 34% higher between 9–11 AM on Mondays compared to other weekdays.</p>
+      </div>
+      <div class="card card-pad">
+        <span class="eyebrow" style="color:var(--purple);">Recommendation</span>
+        <h3 style="font-size:1rem; margin:10px 0 8px;">Increase staffing between 9 AM and 12 PM</h3>
+        <p style="font-size:0.87rem;">Adding one more staff member during this window could reduce average wait time by an estimated 6 minutes.</p>
+      </div>
+      <div class="card card-pad">
+        <span class="eyebrow" style="color:var(--coral);">Alert</span>
+        <h3 style="font-size:1rem; margin:10px 0 8px;">15% of appointments are missed</h3>
+        <p style="font-size:0.87rem;">No-shows are concentrated in afternoon slots. Consider a reminder 30 minutes before arrival.</p>
+      </div>
+      <div class="card card-pad">
+        <span class="eyebrow" style="color:var(--amber);">Trend</span>
+        <h3 style="font-size:1rem; margin:10px 0 8px;">MRI bookings increased by 18%</h3>
+        <p style="font-size:0.87rem;">Demand for MRI scans has grown steadily over the past 3 weeks. Consider expanding available slots.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

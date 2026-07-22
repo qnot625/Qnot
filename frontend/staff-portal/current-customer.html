@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Current Customer — Q-NOT Staff</title>
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="../index.html" class="logo"><span class="logo-dot"></span>Q-NOT</a>
+    <nav class="sidebar-nav">
+      <a href="my-appointments.html" class="sidebar-link">📅 My Appointments</a>
+      <a href="current-customer.html" class="sidebar-link">🧑‍⚕️ Current Customer</a>
+      <div class="sidebar-group-label">Other</div>
+      <a href="#" class="sidebar-link">🔔 Notifications</a>
+      <a href="#" class="sidebar-link">📄 Reports</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">FA</div>
+      <div class="sidebar-footer-info"><strong>Dr. Femi Ajayi</strong><span>Consultant</span></div>
+    </div>
+  </aside>
+
+  <main class="app-main" style="max-width:760px;">
+    <div class="app-topbar">
+      <h1>Current Customer</h1>
+      <span class="badge badge-serving">Serving · A-012</span>
+    </div>
+
+    <div class="card card-pad">
+      <div class="flex items-center gap-16" style="margin-bottom:24px;">
+        <div class="avatar" style="width:52px; height:52px; font-size:1.1rem;">TB</div>
+        <div>
+          <h3 style="font-size:1.2rem;">Tunde Bakare</h3>
+          <p style="font-size:0.85rem;">MRI Scan · Ticket A-012 · Waiting 8 min</p>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;">
+        <div>
+          <div class="kpi-label">Reason for visit</div>
+          <p style="font-size:0.9rem; margin-top:6px; color:var(--ink);">Follow-up scan for lower back pain</p>
+        </div>
+        <div>
+          <div class="kpi-label">Referred by</div>
+          <p style="font-size:0.9rem; margin-top:6px; color:var(--ink);">Dr. Kemi Balogun</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea rows="4">Patient reports mild improvement since last visit. Continue monitoring and compare against previous scan.</textarea>
+      </div>
+
+      <div class="flex gap-12" style="margin-top:20px;">
+        <button class="btn btn-primary" onclick="simulateAction('A-012 marked complete')">Mark Complete</button>
+        <button class="btn btn-secondary" onclick="simulateAction('A-012 transferred')">Transfer</button>
+        <button class="btn btn-ghost" onclick="simulateAction('Called next: A-013')">Call Next</button>
+      </div>
+    </div>
+
+    <div class="panel-header" style="margin-top:24px;"><h3>Up next</h3></div>
+    <div class="card card-pad flex justify-between items-center">
+      <div>
+        <strong style="font-size:0.9rem;">Chidinma Eze</strong>
+        <p style="font-size:0.82rem;">Consultation · Ticket A-014</p>
+      </div>
+      <span class="badge badge-waiting">Waiting 3 min</span>
+    </div>
+  </main>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

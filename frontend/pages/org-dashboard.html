@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organization Dashboard · Q-NOT</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/app-shell.css">
+</head>
+<body>
+
+<div class="app-shell">
+  
+<aside class="sidebar">
+  <div class="brand"><span class="dot"></span>Q-NOT</div>
+  <a class="side-link active" href="org-dashboard.html">Dashboard</a>
+<a class="side-link " href="org-appointments.html">Appointments</a>
+<a class="side-link " href="org-queue.html">Queues</a>
+  <div class="side-foot">
+    <a href="login.html">Switch portal</a>
+    <a href="../index.html">Marketing site</a>
+  </div>
+</aside>
+  <main class="main">
+    <div class="main-head">
+      <div><h1>Good morning, ABC Diagnostic Centre</h1><p class="sub">Tuesday, 21 July 2026</p></div>
+      <div class="row"><button class="btn btn-ghost btn-sm">Export report</button><button class="btn btn-primary btn-sm">+ New appointment</button></div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="label">Appointments today</div><div class="value">86</div><div class="delta up">+12% vs last Tue</div></div>
+      <div class="kpi"><div class="label">People waiting</div><div class="value">14</div><div class="delta down">3 over target</div></div>
+      <div class="kpi"><div class="label">Avg wait time</div><div class="value">12m</div><div class="delta up">-3m vs yesterday</div></div>
+      <div class="kpi"><div class="label">Staff online</div><div class="value">7 / 9</div><div class="delta up">On track</div></div>
+    </div>
+    <div class="grid" style="grid-template-columns:2fr 1fr;margin-top:20px;">
+      <div class="card">
+        <div class="row between"><h3 style="font-size:15px;">Appointments this week</h3><span class="muted" style="font-size:12px;">Mon–Sun</span></div>
+        <svg viewBox="0 0 400 140" style="width:100%;height:140px;margin-top:10px;">
+          <polyline points="10,100 60,80 110,90 160,50 210,60 260,30 310,45 360,20" fill="none" stroke="#0F6E56" stroke-width="3"/>
+          <polygon points="10,100 60,80 110,90 160,50 210,60 260,30 310,45 360,20 360,140 10,140" fill="#E1F5EE" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:10px;">Recent activity</h3>
+        <p style="font-size:13px;margin:8px 0;"><span class="pill pill-teal">Done</span> Ticket #47 completed by Dr. Ade</p>
+        <p style="font-size:13px;margin:8px 0;"><span class="pill pill-amber">Waiting</span> New walk-in checked in</p>
+        <p style="font-size:13px;margin:8px 0;"><span class="pill pill-coral">Missed</span> Appt #QN-481 no-show</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
