@@ -1,0 +1,6 @@
+{
+  "name": "Q-NOT",
+  "description": "Q-NOT smart queue management, appointment booking, and event management platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

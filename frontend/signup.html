@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Q-NOT | Sign Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/index.css" />
+  </head>
+  <body>
+    <div class="auth-split-screen">
+      <!-- Left Column: Brand Experience -->
+      <div class="auth-brand-side">
+        <a class="brand brand-light" href="index.html">
+          <span class="brand-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </span>
+          <span class="brand-name">Q-NOT</span>
+        </a>
+
+        <div class="auth-brand-content">
+          <div class="auth-brand-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-3.05 11a22.35 22.35 0 0 1-3.95 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
+            <span>Join 18,000+ Organizations</span>
+          </div>
+          <h1 class="auth-brand-headline">
+            Start building <span>smarter operational flow</span> today.
+          </h1>
+          <p class="auth-brand-desc">
+            Set up your organization's workspace in under 2 minutes. Connect virtual queuing, appointment bookings, and visitor analytics in one platform.
+          </p>
+
+          <!-- Floating Feature Highlights -->
+          <div class="auth-cards-visual">
+            <div class="auth-glass-card">
+              <div class="glass-card-header">
+                <div class="glass-card-title">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  <span>Instant Branch & Department Setup</span>
+                </div>
+                <span class="glass-card-tag">Multi-Tenant</span>
+              </div>
+              <div class="glass-stats-grid">
+                <div class="glass-stat-item">
+                  <small>Setup Time</small>
+                  <strong>&lt; 2 mins</strong>
+                </div>
+                <div class="glass-stat-item">
+                  <small>Integrations</small>
+                  <strong>REST & Webhooks</strong>
+                </div>
+                <div class="glass-stat-item">
+                  <small>Trial Period</small>
+                  <strong>14 Days Free</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="auth-glass-card">
+              <div class="glass-card-header">
+                <div class="glass-card-title">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                  <span>Enterprise Security & Compliance</span>
+                </div>
+                <span class="glass-card-tag" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3);">SOC2 Ready</span>
+              </div>
+              <div class="glass-stats-grid">
+                <div class="glass-stat-item">
+                  <small>Data Protection</small>
+                  <strong>AES-256</strong>
+                </div>
+                <div class="glass-stat-item">
+                  <small>Access Control</small>
+                  <strong>Role-Based</strong>
+                </div>
+                <div class="glass-stat-item">
+                  <small>Privacy</small>
+                  <strong>GDPR & HIPAA</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Testimonial Footer -->
+        <div class="auth-brand-quote">
+          <p class="auth-quote-text">
+            “Deploying Q-NOT across our retail branches was seamless. Our customers love joining queues from their phones before stepping foot inside.”
+          </p>
+          <div class="auth-quote-author">
+            <div class="auth-quote-avatar">JO</div>
+            <div class="auth-quote-meta">
+              <strong>James Okonkwo</strong>
+              <small>Branch Operations Manager, First National Bank</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Authentication Form -->
+      <div class="auth-form-side">
+        <div class="auth-form-container">
+          
+          <!-- STEP 1: Account Type Selection View -->
+          <div id="signupTypeSelect" class="auth-step-view">
+            <div class="auth-header">
+              <div class="auth-header-logo">
+                <a class="brand" href="index.html">
+                  <span class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  </span>
+                  <span class="brand-name">Q-NOT</span>
+                </a>
+              </div>
+              <h2>Create your Q-NOT account</h2>
+              <p>Select the account type that fits your needs.</p>
+            </div>
+
+            <div class="account-selection-container">
+              <!-- Card 1: Organization Workspace -->
+              <div class="account-type-card" id="selectOrgSignupBtn">
+                <div class="account-type-header">
+                  <span class="account-type-badge">
+                    <span class="account-type-icon">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v8h20v-8a2 2 0 0 0-2-2h-2"></path></svg>
+                    </span>
+                    <span>Organization Workspace</span>
+                  </span>
+                  <span class="status-chip" style="font-size: 0.7rem;">For Businesses & Admin</span>
+                </div>
+                <p class="account-type-desc">
+                  Start managing appointments, virtual queues, events, visitors, staff, and multi-branch operations.
+                </p>
+                <div class="account-type-btn">
+                  <span>Create Organization Workspace</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Card 2: Customer Account -->
+              <div class="account-type-card" id="selectCustomerSignupBtn">
+                <div class="account-type-header">
+                  <span class="account-type-badge">
+                    <span class="account-type-icon">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </span>
+                    <span>Customer Account</span>
+                  </span>
+                  <span class="status-chip" style="font-size: 0.7rem; background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">Unified Identity</span>
+                </div>
+                <p class="account-type-desc">
+                  One account to book appointments, join queues, and register for events across every bank, hospital, university, and store using Q-NOT.
+                </p>
+                <div class="account-type-btn">
+                  <span>Create Customer Account</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="auth-footer-link" style="margin-top: 28px;">
+              Already have an account? <a href="login.html">Sign in here</a>
+            </div>
+          </div>
+
+          <!-- STEP 2A: Organization Registration Form -->
+          <div id="orgSignupForm" class="auth-step-view" style="display: none;">
+            <button type="button" class="back-select-btn" id="backFromOrgSignup">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Choose different account type</span>
+            </button>
+
+            <div class="auth-header">
+              <div class="auth-header-logo">
+                <a class="brand" href="index.html">
+                  <span class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  </span>
+                  <span class="brand-name">Q-NOT</span>
+                </a>
+              </div>
+              <div style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #ede9fe; color: #5b21b6; font-size: 0.75rem; font-weight: 700; margin-bottom: 10px;">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v8h20v-8a2 2 0 0 0-2-2h-2"></path></svg>
+                <span>Organization Workspace</span>
+              </div>
+              <h2>Create Organization Workspace</h2>
+              <p>Start managing appointments, queues, events, and visitor analytics. 14-day free trial.</p>
+            </div>
+
+            <form action="dashboard.html" method="GET" class="auth-form">
+              <div class="grid-2" style="gap: 12px; margin-bottom: 0;">
+                <div class="form-field">
+                  <label for="orgFirstName">First Name</label>
+                  <div class="input-wrapper">
+                    <input id="orgFirstName" type="text" placeholder="Amina" required />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="orgLastName">Last Name</label>
+                  <div class="input-wrapper">
+                    <input id="orgLastName" type="text" placeholder="Khan" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="companyName">Organization / Company Name</label>
+                <div class="input-wrapper">
+                  <input id="companyName" type="text" placeholder="Apex Health Systems" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="industry">Industry / Sector</label>
+                <div class="input-wrapper">
+                  <select id="industry" required>
+                    <option value="" disabled selected>Select primary industry...</option>
+                    <option value="healthcare">Healthcare & Medical</option>
+                    <option value="banking">Banking & Financial Services</option>
+                    <option value="government">Government & Public Sector</option>
+                    <option value="education">Universities & Education</option>
+                    <option value="retail">Retail & Customer Service</option>
+                    <option value="hospitality">Hospitality & Events</option>
+                    <option value="other">Other Operations</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="orgWorkEmail">Work Email</label>
+                <div class="input-wrapper">
+                  <input id="orgWorkEmail" type="email" placeholder="amina@company.com" required autocomplete="email" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="orgRegPassword">Create Password</label>
+                <div class="input-wrapper">
+                  <input id="orgRegPassword" type="password" class="has-icon-right" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password" />
+                  <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                    <svg class="eye-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-options-row">
+                <label class="checkbox-label" style="align-items: flex-start;">
+                  <input type="checkbox" required style="margin-top: 3px;" />
+                  <span style="font-size: 0.8rem; line-height: 1.4;">
+                    I agree to Q-NOT’s <a href="#" style="color: var(--purple); text-decoration: underline;">Terms of Service</a> and <a href="#" style="color: var(--purple); text-decoration: underline;">Privacy Policy</a>.
+                  </span>
+                </label>
+              </div>
+
+              <button type="submit" class="auth-submit-btn">
+                <span>Create Free Workspace</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+
+              <div style="margin-top: 14px; padding: 12px; background: #fffbebfb; border: 1px solid #fef3c7; border-radius: 12px; font-size: 0.78rem; color: #92400e; line-height: 1.45; display: flex; gap: 8px; align-items: flex-start;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0; margin-top: 2px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                <span><strong>Team members:</strong> Do not create a workspace. Ask your Organization Admin to send you an invitation email.</span>
+              </div>
+
+              <div class="auth-footer-link">
+                Already have a workspace? <a href="login.html?type=org">Sign in</a>
+              </div>
+            </form>
+          </div>
+
+          <!-- STEP 2B: Customer Account Registration Form -->
+          <div id="customerSignupForm" class="auth-step-view" style="display: none;">
+            <button type="button" class="back-select-btn" id="backFromCustomerSignup">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Choose different account type</span>
+            </button>
+
+            <div class="auth-header">
+              <div class="auth-header-logo">
+                <a class="brand" href="index.html">
+                  <span class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  </span>
+                  <span class="brand-name">Q-NOT</span>
+                </a>
+              </div>
+              <div style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-size: 0.75rem; font-weight: 700; margin-bottom: 10px;">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Customer Unified Account</span>
+              </div>
+              <h2>Create Customer Account</h2>
+              <p>One unified Q-NOT identity for all your visits across every hospital, bank, university, and store.</p>
+            </div>
+
+            <button type="button" class="social-btn" style="width: 100%; margin-bottom: 18px; padding: 12px;">
+              <svg viewBox="0 0 24 24" width="18" height="18">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+              </svg>
+              <span>Sign up with Google</span>
+            </button>
+
+            <div class="auth-divider">
+              <span>or sign up with email</span>
+            </div>
+
+            <form action="dashboard.html" method="GET" class="auth-form">
+              <div class="form-field">
+                <label for="custFullName">Full Name</label>
+                <div class="input-wrapper">
+                  <input id="custFullName" type="text" placeholder="Amina Khan" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="custRegEmail">Email Address</label>
+                <div class="input-wrapper">
+                  <input id="custRegEmail" type="email" placeholder="you@example.com" required autocomplete="email" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="custPhone">Mobile Phone Number (for SMS queue alerts)</label>
+                <div class="input-wrapper">
+                  <input id="custPhone" type="tel" placeholder="+1 (555) 000-0000" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="custPass">Password</label>
+                <div class="input-wrapper">
+                  <input id="custPass" type="password" class="has-icon-right" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password" />
+                  <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                    <svg class="eye-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-options-row">
+                <label class="checkbox-label" style="align-items: flex-start;">
+                  <input type="checkbox" required style="margin-top: 3px;" />
+                  <span style="font-size: 0.8rem; line-height: 1.4;">
+                    I agree to Q-NOT’s <a href="#" style="color: var(--purple); text-decoration: underline;">Terms of Service</a> and <a href="#" style="color: var(--purple); text-decoration: underline;">Privacy Policy</a>.
+                  </span>
+                </label>
+              </div>
+
+              <button type="submit" class="auth-submit-btn">
+                <span>Create Customer Account</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+
+              <div class="auth-footer-link">
+                Already registered? <a href="login.html?type=customer">Sign in</a>
+              </div>
+            </form>
+          </div>
+
+          <div class="auth-security-badge" style="margin-top: 24px;">
+            <span style="display: inline-flex; align-items: center; gap: 4px;">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>Secure Global Account</span>
+            </span>
+            <span>•</span>
+            <span>Privacy Guaranteed</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

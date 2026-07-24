@@ -1,7 +1,0 @@
-.cust-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--panel);border-bottom:1px solid var(--line)}
-.cust-tabs{display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
-.cust-tabs a{padding:8px 16px;border-radius:9px;font-size:13px;color:var(--ink-soft)}
-.cust-tabs a.active{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-
-.progress{height:8px;background:var(--line);border-radius:20px;overflow:hidden}
-.progress > div{height:100%;background:var(--teal);border-radius:20px}

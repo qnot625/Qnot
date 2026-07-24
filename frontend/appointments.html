@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Q-NOT | Appointments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/index.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </span>
+          <span class="brand-name">Q-NOT</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="index.html">Home</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a class="active" href="appointments.html">Appointments</a>
+          <a href="queue.html">Queue</a>
+          <a href="events.html">Events</a>
+          <a href="notifications.html">Notifications</a>
+          <a href="team.html">Team</a>
+          <a href="profile.html">Profile</a>
+          <a href="business.html">Business</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+      </aside>
+      <main class="content-area">
+        <div class="top-strip">
+          <div>
+            <h2 style="margin:0;">Appointments</h2>
+            <small class="muted">Manage bookings and reminders</small>
+          </div>
+          <a class="primary-button" href="signup.html">New Booking</a>
+        </div>
+        <div class="grid-2">
+          <section class="panel">
+            <h3>Upcoming schedule</h3>
+            <div class="table-list">
+              <div class="table-row"><span>Dr. Patel check-in</span><span>10:30 AM</span><span>Confirmed</span><span class="status-chip">Visit</span></div>
+              <div class="table-row"><span>Bank account review</span><span>2:00 PM</span><span>Pending</span><span class="status-chip">Service</span></div>
+              <div class="table-row"><span>Salon haircut</span><span>4:15 PM</span><span>Confirmed</span><span class="status-chip">Slot</span></div>
+            </div>
+          </section>
+          <section class="panel">
+            <h3>Booking details</h3>
+            <form class="form-grid">
+              <label><span>Service</span><input class="input" value="Consultation" /></label>
+              <label><span>Preferred time</span><input class="input" value="10:30 AM" /></label>
+              <label><span>Notes</span><textarea class="textarea" rows="4">Please confirm before arrival.</textarea></label>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

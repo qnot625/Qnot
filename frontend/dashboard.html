@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Q-NOT | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/index.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </span>
+          <span class="brand-name">Q-NOT</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="index.html">Home</a>
+          <a class="active" href="dashboard.html">Dashboard</a>
+          <a href="appointments.html">Appointments</a>
+          <a href="queue.html">Queue</a>
+          <a href="events.html">Events</a>
+          <a href="notifications.html">Notifications</a>
+          <a href="team.html">Team</a>
+          <a href="profile.html">Profile</a>
+          <a href="business.html">Business</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+      </aside>
+      <main class="content-area">
+        <div class="top-strip">
+          <div>
+            <h2 style="margin:0;">Overview</h2>
+            <small class="muted">Today’s queue health and operations</small>
+          </div>
+          <input class="search-box" placeholder="Search services or visitors" />
+        </div>
+        <div class="grid-4">
+          <div class="panel kpi"><strong>2,845</strong><span>Active visitors</span><span class="status-chip">+12% vs yesterday</span></div>
+          <div class="panel kpi"><strong>14</strong><span>Open queues</span><span class="status-chip">Healthy capacity</span></div>
+          <div class="panel kpi"><strong>89%</strong><span>Booking completion</span><span class="status-chip">Strong retention</span></div>
+          <div class="panel kpi"><strong>3.2m</strong><span>Avg response time</span><span class="status-chip">Under SLA</span></div>
+        </div>
+        <div class="grid-2" style="margin-top: 18px;">
+          <section class="panel">
+            <h3>Today’s queue flow</h3>
+            <div class="list-stack">
+              <div class="list-item"><span>Hospital triage</span><span class="status-chip">Next 3 mins</span></div>
+              <div class="list-item"><span>Bank teller service</span><span class="status-chip">Next 7 mins</span></div>
+              <div class="list-item"><span>Restaurant seating</span><span class="status-chip">Open</span></div>
+            </div>
+          </section>
+          <section class="panel">
+            <h3>Notifications</h3>
+            <div class="list-stack">
+              <div class="list-item"><span>Appointment reminder sent</span><span>2 min ago</span></div>
+              <div class="list-item"><span>Queue threshold reached</span><span>6 min ago</span></div>
+              <div class="list-item"><span>New event ticket scan</span><span>11 min ago</span></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

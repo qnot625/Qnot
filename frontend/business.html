@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Q-NOT | Business Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/index.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </span>
+          <span class="brand-name">Q-NOT</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="index.html">Home</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="appointments.html">Appointments</a>
+          <a href="queue.html">Queue</a>
+          <a href="events.html">Events</a>
+          <a href="notifications.html">Notifications</a>
+          <a href="team.html">Team</a>
+          <a href="profile.html">Profile</a>
+          <a class="active" href="business.html">Business</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+      </aside>
+      <main class="content-area">
+        <div class="top-strip">
+          <div>
+            <h2 style="margin:0;">Business dashboard</h2>
+            <small class="muted">Performance and service insights</small>
+          </div>
+          <span class="status-chip">Live report</span>
+        </div>
+        <div class="grid-3">
+          <section class="panel"><h3>Customers served</h3><div class="kpi"><strong>1,420</strong><span>Today</span></div></section>
+          <section class="panel"><h3>Avg wait time</h3><div class="kpi"><strong>8 min</strong><span>Down 26%</span></div></section>
+          <section class="panel"><h3>Staff utilization</h3><div class="kpi"><strong>93%</strong><span>Balanced load</span></div></section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

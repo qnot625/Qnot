@@ -8,16 +8,7 @@ This README explains what's inside every single file, what it's responsible for,
 
 ## 1. How to open this project
 
-1. Unzip the folder if you haven't already.
-2. Double-click `index.html` (or drag it into a browser tab).
-3. Click around — every button and link is wired to a real page. Nothing needs a server to run.
-
-If you want live-reload while editing (recommended if you're making a lot of changes), you can use the VS Code "Live Server" extension, or run a simple local server:
-```
-cd qnot-prototype
-python3 -m http.server 8000
-```
-Then visit `http://localhost:8000`.
+If you want live-reload while editing (recommended if you're making a lot of changes), you can use the VS Code "Live Server" extension, 
 
 **Important:** Don't move or rename the `css/` and `js/` folders, or the HTML files won't find their styles/scripts. The link paths are relative (e.g. `../css/main.css` from inside a subfolder), so the folder structure has to stay intact.
 
