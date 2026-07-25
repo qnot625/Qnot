@@ -5,22 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Overview — Q-NOT Admin</title>
   <link rel="stylesheet" href="assets/admin.css">
-  <style>
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: var(--sp-4);
-      margin-bottom: var(--sp-6);
-    }
-    .overview-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: var(--sp-6);
-    }
-    @media (max-width: 900px) {
-      .overview-grid { grid-template-columns: 1fr; }
-    }
-  </style>
 </head>
 <body>
 
@@ -35,12 +19,12 @@
       <div class="panel muted">Loading KPIs...</div>
     </div>
 
-    <div class="overview-grid">
+    <div class="split-2-1">
       <!-- Trend Chart Panel -->
       <div class="panel">
         <div class="panel-head" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
           <h3>Performance Metrics</h3>
-          <select id="trend-metric-select" class="control" style="width: auto; padding: 6px 12px;">
+          <select id="trend-metric-select" class="select" style="width: auto; padding: 6px 12px;">
             <option value="tickets">Tickets Processed</option>
             <option value="wait_time">Avg Wait Time (min)</option>
             <option value="appointments">Appointments Booked</option>

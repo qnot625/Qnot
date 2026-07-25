@@ -9,7 +9,8 @@
     "start": "node app.js",
     "dev": "node --watch app.js",
     "seed": "node src/seed.js --force",
-    "smoke": "node scripts/smoke.js"
+    "smoke": "node scripts/smoke.js",
+    "verify": "node scripts/verify-ui.mjs"
   },
   "engines": {
     "node": ">=20"

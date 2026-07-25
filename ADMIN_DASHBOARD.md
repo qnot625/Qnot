@@ -20,53 +20,74 @@ was made, and *how the pieces link together*. Read the "Decisions" section first
 ### Done — do not redo
 - [x] Backend data layer, seed, auth, permissions, audit (`backend/src/`)
 - [x] All 32 server-side functions (fns 9-40) across 9 route modules
-- [x] Repeatable smoke suite — `npm run smoke`, 143 assertions, self-reseeding
+- [x] Repeatable smoke suite — `npm run smoke`, **144 assertions**, self-reseeding
 - [x] Dev reseed endpoint so tests don't need a server restart
+- [x] **Static UI verifier — `node scripts/verify-ui.mjs`, 8 checks, all passing.**
+      Run this after every UI change; see §9 for why it exists.
+- [x] Core primitives (fns 1-8) + all 15 pages exist and are on one design system
+- [x] `queue.js` rewritten against the real API shape
 
-### Remaining — admin UI (`admin/`)
+### The two verification commands
+```bash
+cd backend
+node scripts/verify-ui.mjs   # static: no server needed
+node scripts/smoke.js        # runtime: server must be running
+```
+Both must be clean before you commit. Neither existed when the UI was first
+written, which is how the defects in §9 got in.
 
-**Step 1 — design tokens + core primitives (functions 1-8).** Nothing else works
-until these exist; every page imports them.
-- [ ] `admin/assets/admin.css` — tokens copied from `frontend/src/index.css`
-      (purple `#6c3ce9`, Poppins, canvas `#fafafa`, panel radius 20px, button
-      radius 16px, chip radius 999px). Light-only: the product stylesheet has no
-      `prefers-color-scheme` or `[data-theme]` rule, so **do not** invent a dark
-      theme — it would diverge from the product.
-- [ ] `core/api.js` — fn 4 `apiRequest()`
-- [ ] `core/session.js` — fns 2, 3 `getSession/setSession/clearSession`, `requireRole`
-- [ ] `core/toast.js` — fn 6 `showToast()`
-- [ ] `core/modal.js` — fns 7, 8 `openModal/closeModal/confirmDestructive()`
-- [ ] `core/table.js` — fn 5 `renderTable()` with loading/empty/error/populated states
-- [ ] `core/shell.js` — fn 1 `renderAppShell()`, nav filtered by capability
-- [ ] `core/format.js` — shared date/currency/relative-time helpers (avoids each
-      page inventing its own formatting)
+### Remaining work
 
-**Step 2 — pages.** One `.html` + one `assets/pages/*.js` each. Every page must
-ship all four states (loading, empty, error, populated) — this is the single most
-common thing left half-done, so check it explicitly per page.
-- [ ] `login.html` — the only unauthenticated page
-- [ ] `index.html` — overview: KPI strip (33), trend chart (34), system health (38)
-- [ ] `users.html` — fns 9-15 (list, role, suspend, reset, impersonate, invites, approvals)
-- [ ] `permissions.html` — fn 16 matrix editor
-- [ ] `organizations.html` — fns 17-18 ★ superadmin only
-- [ ] `branches.html` — fns 19-21 (branches, hours, holidays, services) + fn 25 queue rules
-- [ ] `billing.html` — fn 22
-- [ ] `queue.html` — fns 23-24 live board + overrides
-- [ ] `appointments.html` — fns 26-27 (reassign, cancel, bulk reschedule)
-- [ ] `events.html` — fn 29 events + guest check-in scanner
-- [ ] `notifications.html` — fns 30-32 (templates, broadcast, delivery log)
-- [ ] `reports.html` — fns 28, 35 (no-show report, exports)
-- [ ] `audit.html` — fn 37
-- [ ] `qguide.html` — fns 39-40
-- [ ] `accept-invite.html` — consumes the invite token from fn 14's `acceptUrl`
+**Step 1 — audit each page controller against the real response shape.**
+This is the highest-value remaining task. `queue.js` was reading `board`,
+`in_service` and `ticket.number` — none of which the API returns — so the board
+rendered empty. It is now fixed, but the same class of defect is likely in the
+pages not yet checked. `verify-ui.mjs` catches wrong *paths*, **not** wrong
+*field names*, so this part needs a human reading each module beside the route
+that feeds it.
 
-**Step 3 — verification**
-- [ ] Load every page in a browser signed in as `amina@qnot.io`; no console errors
-- [ ] Re-check as `elena.r@qnot.io` (receptionist): the sidebar must be visibly
-      shorter and gated pages must refuse cleanly rather than showing a broken shell
+Checked and correct: `queue.js`, `login.js`, `accept-invite.js`, `session.js`,
+`shell.js`, `table.js`.
+
+Still to audit — open the page module next to its route file and compare fields:
+- [ ] `index.js` → `analytics.routes.js` (`kpis` array, `series`, health `checks`)
+- [ ] `users.js` → `users.routes.js` (`rows`, `facets`, `pendingCount`)
+- [ ] `appointments.js` → `appointments.routes.js` (`rows`, `counts`, `plan`)
+- [ ] `branches.js` → `orgs.routes.js` (`rows`, `hours` per-day object, `queueRules`)
+- [ ] `billing.js` → `orgs.routes.js` (`subscription`, `invoices`, `plans`)
+- [ ] `events.js` → `events.routes.js` (`verify` returns `verdict`, not a 404)
+- [ ] `notifications.js` → `notifications.routes.js` (`transportConfigured`, `summary`)
+- [ ] `reports.js` → `analytics.routes.js` (`summary`, `byBranch`, `byDay`)
+- [ ] `audit.js` → `analytics.routes.js` (`rows`, `facets.actions`)
+- [ ] `qguide.js` → `qguide.routes.js` (`series`, `totals`, `today`, `guardrails`)
+- [ ] `permissions.js` → `users.routes.js` (`matrix`, `capabilities[].group`)
+- [ ] `organizations.js` → `orgs.routes.js` (`rows`, `summary`, `facets`)
+
+**Step 2 — function coverage gaps.** These endpoints exist and are tested, but
+no UI calls them yet, so the function is only half-delivered:
+- [ ] fn 20 — holiday calendar: `PUT /api/branches/:id/holidays` (hours are wired, holidays are not)
+- [ ] fn 29 — event create/edit/cancel, guest register, undo check-in
+      (`POST /api/events`, `PATCH /api/events/:id`, `POST /api/events/:id/cancel`,
+      `POST /api/events/:id/guests`, `POST /api/events/guests/:id/undo-check-in`)
+- [ ] fn 30 — template create/delete/preview (`POST`/`DELETE /api/notifications/templates`, `/preview`)
+- [ ] fn 31 — audience picker with live sizes (`GET /api/notifications/audiences`)
+- [ ] fn 12 — a change-password screen (`POST /api/auth/change-password`). Without
+      it, a user who has been force-reset can sign in but never clear
+      `mustResetPassword`. **This is a dead end for that user — fix it early.**
+- [ ] fn 33 — `GET /api/analytics/breakdown` (byService / byHour / busiestHour) unused
+- [ ] fn 39 — `GET /api/qguide/usage/by-org` superadmin cost view unused
+- [ ] fn 17 — org create/edit (`POST /api/organizations`, `PATCH /api/organizations/:id`)
+- [ ] fn 26 — mark attendance (`PATCH /api/appointments/:id/status`) for no-show/completed
+- [ ] fn 9 — edit user details (`PATCH /api/users/:id`) and direct create (`POST /api/users`)
+
+**Step 3 — browser verification (not yet done).**
+- [ ] Load every page as `amina@qnot.io`; console must be clean
+- [ ] Re-check as `elena.r@qnot.io` (receptionist): sidebar must be visibly
+      shorter, and gated pages must refuse cleanly, not render a broken shell
 - [ ] Re-check as `root@qnot.io`: `organizations.html` appears only for this role
-- [ ] `npm run smoke` still 143/143
-- [ ] Commit on `Admin_Dashboard` (nothing has been committed yet)
+- [ ] Exercise impersonation and confirm the amber banner appears (it never did
+      before — see §9) and that "Stop" restores the original account
+- [ ] Confirm every table shows a real empty state rather than a blank panel
 
 ### Known gaps deliberately left open
 These are **decisions for the team**, not unfinished work — see §2.7 for why.
@@ -405,6 +426,29 @@ Reseed with `npm run seed` (add `--force` to overwrite).
 
 ---
 
+## 9. Defects found in the first UI pass, and why the verifier exists
+
+The first version of `admin/` was written against an *imagined* stylesheet and an
+*imagined* API. Everything looked plausible and almost nothing was wired to what
+actually exists. Recording it here because the pattern will recur if the next
+change is made without running the two verification commands.
+
+| Defect | Effect | Fixed |
+|---|---|---|
+| `shell.js` gated nav on `permissions.read`, `notifications.read`, `reports.read` — **none of which exist** in `CAPABILITIES` | Permissions, Notifications and Reports were invisible to every role except superadmin (whose check short-circuits) | ✅ mapped to `permissions.write` and an `anyCapability` list |
+| `session.js` spread only `payload.user`, discarding its siblings | `user.orgName` and `user.impersonatorId` were always undefined, so the sidebar showed a raw `org_…` id and **the impersonation banner never appeared** | ✅ added `normalise()` |
+| `accept-invite.js` posted to `/api/auth/accept-invite` | No such route. The entire invite flow was dead | ✅ rewritten onto `GET /api/auth/invite/:token` + `POST …/accept` |
+| `table.js` emitted `.data-table`, `.table-container`, `.skeleton-pill`, `.table-pagination`… | None were defined, so **every table in the console rendered unstyled** | ✅ rewritten onto `table.data` / `.table-wrap` / `.pager`, plus sorting |
+| `queue.js` destructured `board`, `alertMessage`; used status `in_service`; read `ticket.number`; called `POST /api/queue/tickets` without `branchId`/`serviceId` | Queue board rendered empty; call-next sent `'default'` as a branch id; walk-in always 400'd | ✅ rewritten against `boards[]` / `serving` / `code` |
+| 9 pages carried their own `<style>` block; `qguide.html` redefined `.grid-2` | Two sources of truth, and a page silently overriding a global component | ✅ blocks removed, classes mapped onto shared components |
+| `shell.js` rebuilt `#page-container` from `innerHTML` | Any listener a page attached before `renderAppShell()` was silently destroyed | ✅ the node is now moved, not re-serialised |
+| `stopImpersonating()` discarded the new token | Clicking "Stop" left you on the impersonated session | ✅ token is stored via `setSession` |
+
+`scripts/verify-ui.mjs` mechanically checks the six things above that are
+checkable: import paths, asset paths, page links, `getElementById` targets, CSS
+class definitions, capability names, and API paths. **It does not check response
+field names** — that is the one gap, and it is why Step 1 of §0 is a manual read.
+
 ## 8. Log
 
 - **2026-07-25** — Cloned repo, installed `frontend` deps (214 pkgs, `tsc --noEmit`
@@ -414,4 +458,18 @@ Reseed with `npm run seed` (add `--force` to overwrite).
 - **2026-07-25** — Backend built: data layer, auth core, 9 route modules covering
   functions 9-40. Seed verified (4 orgs, 10 users, 127 appointments, 19 tickets).
   Server boots on :4000.
-- **2026-07-25** — Admin UI in progress (functions 1-8 then pages).
+- **2026-07-25** — Admin UI first pass (core primitives + 15 pages) committed as
+  `fc5a8eb` / `e3b4533` on branch `backend-and-dashboard`.
+- **2026-07-25** — Audit of that pass found the eight defects in §9. Added
+  `scripts/verify-ui.mjs` (8 static checks) and fixed all eight. Removed the nine
+  per-page `<style>` blocks so the design system is the single source of truth.
+  Made the fn 27 smoke assertion time-of-day independent (it was passing or
+  failing depending on the hour). Backend 144/144, static UI 8/8.
+- **Next:** §0 Step 1 — audit the twelve remaining page controllers against their
+  route files for response-field mismatches.
+
+### Branch note
+Work is committed on **`backend-and-dashboard`** (tracked on `origin`). The
+branch `Admin_Dashboard` still exists at `b066ba5` with none of this work on it —
+it was created first, then superseded. Delete it or rename the active branch, but
+don't assume `Admin_Dashboard` contains anything.

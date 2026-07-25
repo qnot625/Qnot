@@ -252,6 +252,13 @@ small, .caption { font-size: 0.8rem; }
 
 /* ================================================================== KPIs */
 
+/* KPI strip: sized for 4-6 tiles, wrapping rather than shrinking too far. */
+.kpi-grid {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+}
+
 .kpi-card {
   background: white;
   border: 1px solid var(--border);
@@ -407,7 +414,7 @@ small, .caption { font-size: 0.8rem; }
 .select.sm, .input.sm, .search-box.sm { min-height: 36px; padding: 6px var(--sp-3); font-size: 0.82rem; border-radius: var(--r-sm); }
 .search-box { max-width: 320px; }
 
-.switch { display: inline-flex; align-items: center; gap: var(--sp-2); cursor: pointer; user-select: none; }
+.switch { display: inline-flex; align-items: center; gap: var(--sp-2); cursor: pointer; -webkit-user-select: none; user-select: none; }
 .switch input { position: absolute; opacity: 0; pointer-events: none; }
 .switch .track {
   width: 40px; height: 23px; border-radius: var(--r-pill);
@@ -470,7 +477,7 @@ table.data th {
   top: 0;
   z-index: 1;
 }
-table.data th.sortable { cursor: pointer; user-select: none; }
+table.data th.sortable { cursor: pointer; -webkit-user-select: none; user-select: none; }
 table.data th.sortable:hover { color: var(--charcoal); }
 table.data th .sort-arrow { opacity: 0.4; margin-left: 4px; }
 table.data th[aria-sort] .sort-arrow { opacity: 1; color: var(--purple); }
@@ -593,6 +600,7 @@ table.data td.actions { white-space: nowrap; text-align: right; }
   position: fixed;
   inset: 0;
   background: rgba(30, 30, 30, 0.45);
+  -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
   display: grid;
   place-items: center;
@@ -660,6 +668,7 @@ table.data td.actions { white-space: nowrap; text-align: right; }
 .queue-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); align-items: start; }
 .queue-col { background: var(--canvas); border: 1px solid var(--border); border-radius: var(--r-control); padding: var(--sp-3); display: grid; gap: var(--sp-2); align-content: start; min-height: 120px; }
 .queue-col-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 0 2px var(--sp-1); }
+.queue-col-body { display: grid; gap: var(--sp-2); align-content: start; }
 .queue-col-head .count { background: white; border: 1px solid var(--border); border-radius: var(--r-pill); padding: 1px 7px; font-size: 0.74rem; }
 .ticket {
   background: white;
@@ -775,4 +784,112 @@ pre.code { padding: var(--sp-3); overflow-x: auto; white-space: pre-wrap; word-b
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ==========================================================================
+   Components the pages need that were not in the first pass.
+   Everything else reuses the primitives above — pages must not define their
+   own <style> blocks, so that there is exactly one source of truth.
+   ========================================================================== */
+
+/* Tab bar — used by users, branches and notifications to switch sub-views. */
+.tab-bar {
+  display: flex;
+  gap: var(--sp-1);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--sp-5);
+  overflow-x: auto;
+}
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px var(--sp-4);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  min-height: 44px;
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.tab-btn:hover { color: var(--charcoal); }
+/* Both hooks: aria-selected is the accessible source of truth, .active is what
+   the page controllers toggle. Keep them in sync. */
+.tab-btn[aria-selected='true'],
+.tab-btn.active { color: var(--purple); border-bottom-color: var(--purple); }
+.tab-btn .nav-count {
+  margin-left: 6px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  border-radius: var(--r-pill);
+  padding: 1px 7px;
+  font-size: 0.72rem;
+}
+
+/* Amber button variant — the impersonation banner's "stop" action. */
+.btn.warning { background: var(--warning); color: #fff; border-color: transparent; }
+.btn.warning:hover:not(:disabled) { background: #d97706; }
+
+/* Summary strip: a row of small labelled counts above a table. */
+.summary-strip { display: flex; gap: var(--sp-5); flex-wrap: wrap; }
+.summary-strip > div { display: grid; gap: 2px; }
+.summary-strip strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.summary-strip small { font-size: 0.76rem; color: var(--muted); }
+
+/* ==========================================================================
+   Utilities — a deliberately small set so pages never need inline styles
+   or their own <style> block.
+   ========================================================================== */
+
+.lede { color: var(--muted); font-size: 0.88rem; margin-top: 0; }
+.fine-print { color: var(--muted); font-size: 0.8rem; }
+.tight { margin-bottom: var(--sp-1); }
+.flush-top { margin-top: 0; }
+
+.mt-0 { margin-top: 0; }
+.mt-2 { margin-top: var(--sp-2); }
+.mt-3 { margin-top: var(--sp-3); }
+.mt-4 { margin-top: var(--sp-4); }
+.mt-5 { margin-top: var(--sp-5); }
+.mb-0 { margin-bottom: 0; }
+.mb-2 { margin-bottom: var(--sp-2); }
+.mb-3 { margin-bottom: var(--sp-3); }
+.mb-4 { margin-bottom: var(--sp-4); }
+.mb-5 { margin-bottom: var(--sp-5); }
+
+.w-auto { width: auto; }
+.grow { flex: 1; }
+.between { justify-content: space-between; }
+.text-right { text-align: right; }
+.hidden { display: none !important; }
+.scroll-y { overflow-y: auto; max-height: 60vh; }
+
+/* Tints metadata text amber (audit trail "before/after" values). */
+.warning-ink { color: var(--warning-ink); }
+
+/* Native checkbox in the permission matrix — keeping the real input rather than
+   a styled button preserves keyboard and screen-reader behaviour for free. */
+.matrix-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--purple);
+  cursor: pointer;
+  margin: 0;
+}
+.matrix-checkbox:disabled { cursor: not-allowed; opacity: 0.45; }
+
+/* Slots filled by core/modal.js and core/toast.js. Empty until populated;
+   the error slot gains .inline-error at runtime. */
+.modal-error:not([hidden]) { margin-top: var(--sp-3); }
+.toast-text { flex: 1; min-width: 0; }
+
+/* Visible only to screen readers — for labels on icon-only controls. */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

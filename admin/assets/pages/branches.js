@@ -151,15 +151,15 @@ function renderServicesTable(container) {
 
 function openAddBranchModal() {
   const body = `
-    <div class="form-group">
+    <div class="field">
       <label>Branch Name</label>
       <input type="text" id="branch-name" required placeholder="e.g. Central Clinic">
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>City / Location</label>
       <input type="text" id="branch-city" placeholder="e.g. London">
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Timezone</label>
       <input type="text" id="branch-tz" value="UTC" placeholder="e.g. Europe/London">
     </div>
@@ -197,15 +197,15 @@ function openAddBranchModal() {
 
 function openAddServiceModal() {
   const body = `
-    <div class="form-group">
+    <div class="field">
       <label>Service Name</label>
       <input type="text" id="service-name" required placeholder="e.g. General Consultation">
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Category</label>
       <input type="text" id="service-cat" placeholder="e.g. Medical">
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Duration (Minutes)</label>
       <input type="number" id="service-dur" value="15" min="5" step="5">
     </div>
@@ -246,11 +246,11 @@ function openQueueRulesModal(branchId) {
   const rules = branch?.queueRules || {};
 
   const body = `
-    <div class="form-group">
+    <div class="field">
       <label>Target Wait SLA (Minutes)</label>
       <input type="number" id="target-wait" value="${rules.targetWaitMin || 15}" min="1">
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Queue Alert Threshold (Minutes)</label>
       <input type="number" id="alert-threshold" value="${rules.alertWaitThresholdMin || 25}" min="1">
     </div>
@@ -292,11 +292,11 @@ function openBusinessHoursModal(branchId) {
   const hours = branch?.businessHours || { open: '08:00', close: '17:00' };
 
   const body = `
-    <div class="form-group">
+    <div class="field">
       <label>Opening Time</label>
       <input type="time" id="hours-open" value="${hours.open || '08:00'}">
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Closing Time</label>
       <input type="time" id="hours-close" value="${hours.close || '17:00'}">
     </div>

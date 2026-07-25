@@ -4,114 +4,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign In — Q-NOT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
-  <style>
-    body {
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      background: var(--canvas);
-    }
-    .login-card {
-      width: 100%;
-      max-width: 420px;
-      padding: var(--sp-8);
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--r-panel);
-      box-shadow: var(--shadow-2);
-    }
-    .login-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: var(--sp-6);
-    }
-    .login-brand .logo {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      border-radius: var(--r-sm);
-      background: var(--purple);
-      color: white;
-      font-weight: 700;
-      font-size: 1.25rem;
-    }
-    .login-brand h1 {
-      margin: 0;
-      font-size: 1.5rem;
-    }
-    .form-group {
-      margin-bottom: var(--sp-4);
-    }
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 500;
-      font-size: 0.88rem;
-    }
-    .form-group input {
-      width: 100%;
-      padding: 12px var(--sp-4);
-      border: 1px solid var(--border);
-      border-radius: var(--r-input);
-      font: inherit;
-    }
-    .login-error {
-      background: var(--danger-soft);
-      color: var(--danger-ink);
-      padding: 10px 14px;
-      border-radius: var(--r-sm);
-      font-size: 0.85rem;
-      margin-bottom: var(--sp-4);
-    }
-    .demo-creds {
-      margin-top: var(--sp-6);
-      padding-top: var(--sp-4);
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-  </style>
 </head>
-<body>
+<body class="auth-page">
 
-  <div class="login-card">
-    <div class="login-brand">
-      <div class="logo">Q</div>
-      <div>
-        <h1>Q-NOT</h1>
-        <small class="muted">Admin Console</small>
-      </div>
+  <main class="auth-card">
+    <div class="brand">
+      <span class="brand-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </span>
+      <span class="brand-name">Q-NOT</span>
     </div>
 
-    <div id="login-error" class="login-error" hidden></div>
+    <h2 class="tight">Admin console</h2>
+    <p class="lede">Sign in to manage queues, appointments and your team.</p>
 
-    <form id="login-form">
-      <div class="form-group">
+    <div id="login-error" class="inline-error mb-4" hidden></div>
+
+    <form id="login-form" class="stack">
+      <div class="field">
         <label for="email">Email address</label>
-        <input type="email" id="email" required placeholder="amina@qnot.io" value="amina@qnot.io" autocomplete="email">
+        <input class="input" type="email" id="email" required autocomplete="email"
+               placeholder="you@organization.com" value="amina@qnot.io">
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="password">Password</label>
-        <input type="password" id="password" required value="Admin123!" autocomplete="current-password">
+        <input class="input" type="password" id="password" required
+               autocomplete="current-password" value="Admin123!">
       </div>
 
-      <button type="submit" id="submit-btn" class="btn primary" style="width: 100%; margin-top: 8px;">Sign In</button>
+      <button type="submit" id="submit-btn" class="btn primary block mt-2">Sign in</button>
     </form>
 
+    <!-- Demo accounts: click to fill. Seeded by backend/src/seed.js. -->
     <div class="demo-creds">
-      <strong>Demo Accounts (password: Admin123!):</strong>
-      <div style="margin-top: 4px; display: grid; gap: 2px;">
-        <code>root@qnot.io</code> (Superadmin)<br>
-        <code>amina@qnot.io</code> (Org Admin — City Health)<br>
-        <code>m.vance@cityhospital.org</code> (Branch Mgr)<br>
-        <code>elena.r@qnot.io</code> (Receptionist)
-      </div>
+      <strong>Demo accounts</strong>
+      <button type="button" data-email="root@qnot.io">root@qnot.io — superadmin, sees every organization</button>
+      <button type="button" data-email="amina@qnot.io">amina@qnot.io — org admin, City Health Group</button>
+      <button type="button" data-email="m.vance@cityhospital.org">m.vance@cityhospital.org — branch manager</button>
+      <button type="button" data-email="elena.r@qnot.io">elena.r@qnot.io — receptionist, limited access</button>
+      <span class="muted">Password for all: <span class="code">Admin123!</span></span>
     </div>
-  </div>
+  </main>
 
   <script type="module" src="assets/pages/login.js"></script>
 </body>

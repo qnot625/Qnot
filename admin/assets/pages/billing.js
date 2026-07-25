@@ -58,15 +58,15 @@ function openChangePlanModal() {
   const sub = billingData?.subscription || {};
 
   const body = `
-    <div class="form-group">
+    <div class="field">
       <label>Select Plan</label>
-      <select id="plan-select" class="control">
+      <select id="plan-select" class="select">
         <option value="starter" ${sub.plan === 'starter' ? 'selected' : ''}>Starter (Up to 10 seats, 2 branches)</option>
         <option value="growth" ${sub.plan === 'growth' ? 'selected' : ''}>Growth (Up to 50 seats, 10 branches)</option>
         <option value="enterprise" ${sub.plan === 'enterprise' ? 'selected' : ''}>Enterprise (Unlimited seats & branches)</option>
       </select>
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Allocated Seats</label>
       <input type="number" id="seats-input" value="${sub.maxSeats || 10}" min="${sub.activeUsers || 1}">
     </div>

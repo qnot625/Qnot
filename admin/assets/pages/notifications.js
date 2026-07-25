@@ -147,26 +147,26 @@ function openPreviewModal(key) {
 
 function openBroadcastModal() {
   const body = `
-    <div class="form-group">
+    <div class="field">
       <label>Target Audience</label>
-      <select id="broadcast-audience" class="control">
+      <select id="broadcast-audience" class="select">
         <option value="all_customers">All Registered Customers</option>
         <option value="today_appointments">Today's Appointment Guests</option>
         <option value="active_queue">Active Queue Waiting Guests</option>
       </select>
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Channel</label>
-      <select id="broadcast-channel" class="control">
+      <select id="broadcast-channel" class="select">
         <option value="email">Email</option>
         <option value="sms">SMS</option>
       </select>
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Subject</label>
       <input type="text" id="broadcast-subject" placeholder="Important announcement">
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Message Body</label>
       <textarea id="broadcast-body" rows="4" style="width:100%; border-radius: var(--r-input); padding: 8px;" placeholder="Message contents..."></textarea>
     </div>

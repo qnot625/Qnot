@@ -79,8 +79,8 @@ async function loadMatrix() {
     }).join('');
 
     host.innerHTML = `
-      <div class="table-container">
-        <table class="data-table">
+      <div class="table-wrap">
+        <table class="data">
           <thead>
             <tr>
               <th>Capability</th>

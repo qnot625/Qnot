@@ -5,17 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Q-Guide AI Governance — Q-NOT Admin</title>
   <link rel="stylesheet" href="assets/admin.css">
-  <style>
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-top: 24px;
-    }
-    @media (max-width: 800px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-  </style>
 </head>
 <body>
 
@@ -36,12 +25,12 @@
         <p class="muted">Restrict topics and roles from invoking AI features.</p>
         
         <div id="guardrails-editor">
-          <div class="form-group">
+          <div class="field">
             <label>Blocked Topics (comma separated)</label>
             <input type="text" id="blocked-topics-input" placeholder="e.g. medical_diagnosis, refund_override">
           </div>
 
-          <div class="form-group">
+          <div class="field">
             <label>Disallowed Roles (comma separated)</label>
             <input type="text" id="disallowed-roles-input" placeholder="e.g. receptionist">
           </div>
@@ -55,14 +44,14 @@
         <h3>Test Guardrail Evaluator</h3>
         <p class="muted">Test whether a topic or role would be blocked without calling Gemini.</p>
 
-        <div class="form-group">
+        <div class="field">
           <label>Topic / Prompt Intent</label>
           <input type="text" id="test-topic-input" placeholder="e.g. medical_diagnosis">
         </div>
 
-        <div class="form-group">
+        <div class="field">
           <label>Testing Role</label>
-          <select id="test-role-select" class="control">
+          <select id="test-role-select" class="select">
             <option value="receptionist">Receptionist</option>
             <option value="branch_manager">Branch Manager</option>
             <option value="org_admin">Org Admin</option>

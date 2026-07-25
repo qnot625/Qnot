@@ -62,15 +62,15 @@ async function loadEvents() {
 
 function openCreateEventModal() {
   const body = `
-    <div class="form-group">
+    <div class="field">
       <label>Event Title</label>
       <input type="text" id="event-title" required placeholder="e.g. Health & Wellness Expo">
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Date & Time</label>
       <input type="datetime-local" id="event-date" required>
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Capacity (0 = unlimited)</label>
       <input type="number" id="event-capacity" value="100" min="0">
     </div>
@@ -112,7 +112,7 @@ function openScannerModal(eventId = null) {
       <div style="font-size: 2rem; margin-bottom: 8px;">📷 🎟️</div>
       <p class="muted">Scan or enter guest ticket verification code:</p>
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Ticket / Guest Code</label>
       <input type="text" id="guest-code-input" placeholder="e.g. TKT-98214" style="font-size: 1.1rem; text-align: center; text-transform: uppercase;">
     </div>

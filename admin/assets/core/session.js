@@ -8,6 +8,29 @@ import { api, getToken, setToken } from './api.js';
 
 let currentUser = null;
 
+/**
+ * Flattens the server's session payload into the shape the UI reads.
+ *
+ * The API returns { user, organization, permissions, roleLabel, impersonating,
+ * impersonator } as siblings — spreading only `user` silently loses the org
+ * name and the impersonation flag, which is how the impersonation banner and
+ * the sidebar org label ended up blank.
+ */
+function normalise(payload) {
+  if (!payload?.user) return null;
+  return {
+    ...payload.user,
+    capabilities: payload.permissions || {},
+    capabilityLabels: payload.capabilityLabels || {},
+    roleLabel: payload.roleLabel || payload.user.role,
+    orgName: payload.organization?.name || null,
+    orgStatus: payload.organization?.status || null,
+    orgPlan: payload.organization?.plan || null,
+    impersonating: Boolean(payload.impersonating),
+    impersonator: payload.impersonator || null,
+  };
+}
+
 export async function initSession() {
   const token = getToken();
   if (!token) {
@@ -20,10 +43,7 @@ export async function initSession() {
 
   try {
     const data = await api.get('/api/auth/me', { toastError: false });
-    currentUser = {
-      ...data.user,
-      capabilities: data.permissions || data.user?.capabilities || {},
-    };
+    currentUser = normalise(data);
     return currentUser;
   } catch (err) {
     setToken(null);
@@ -40,9 +60,17 @@ export function getCurrentUser() {
   return currentUser;
 }
 
-export function setSession(user, token) {
-  currentUser = user;
+/**
+ * Accepts either a full session payload (login / impersonate / accept-invite
+ * responses) or a bare user object, so callers can pass the response straight
+ * through without knowing the shape.
+ */
+export function setSession(payloadOrUser, token) {
+  currentUser = payloadOrUser?.user
+    ? normalise(payloadOrUser)
+    : (payloadOrUser ? { ...payloadOrUser, capabilities: payloadOrUser.capabilities || {} } : null);
   if (token) setToken(token);
+  return currentUser;
 }
 
 export async function clearSession() {

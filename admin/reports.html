@@ -5,20 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reports & Export — Q-NOT Admin</title>
   <link rel="stylesheet" href="assets/admin.css">
-  <style>
-    .kpi-row {
-      display: flex;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .export-box {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-  </style>
 </head>
 <body>
 
@@ -32,8 +18,8 @@
       <h3>Export Dataset</h3>
       <p class="muted">Export tenant records for audit or compliance reporting.</p>
       
-      <div class="export-box">
-        <select id="export-type-select" class="control" style="width: 200px;">
+      <div class="row mt-3">
+        <select id="export-type-select" class="select" style="width: 200px;">
           <option value="users">Users List</option>
           <option value="appointments">Appointments</option>
           <option value="tickets">Queue Tickets</option>
@@ -42,7 +28,7 @@
           <option value="notifications">Notification Deliveries</option>
         </select>
 
-        <select id="export-format-select" class="control" style="width: 140px;">
+        <select id="export-format-select" class="select" style="width: 140px;">
           <option value="csv">CSV Sheet</option>
           <option value="json">JSON Object</option>
           <option value="pdf">PDF Document</option>
@@ -56,7 +42,7 @@
     <div class="panel">
       <h3>No-Show Rate Analytics</h3>
       
-      <div class="kpi-row" style="margin: 16px 0;">
+      <div class="grid-4" style="margin: 16px 0;">
         <div class="panel" style="flex: 1;">
           <small class="muted">Overall No-Show Rate</small>
           <div id="noshow-rate" style="font-size: 1.8rem; font-weight: 700; color: var(--purple); margin-top: 4px;">—</div>

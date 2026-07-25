@@ -4,71 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accept Invitation — Q-NOT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
-  <style>
-    body {
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      background: var(--canvas);
-    }
-    .invite-card {
-      width: 100%;
-      max-width: 440px;
-      padding: var(--sp-8);
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--r-panel);
-      box-shadow: var(--shadow-2);
-    }
-    .form-group {
-      margin-bottom: var(--sp-4);
-    }
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 500;
-      font-size: 0.88rem;
-    }
-    .form-group input {
-      width: 100%;
-      padding: 12px var(--sp-4);
-      border: 1px solid var(--border);
-      border-radius: var(--r-input);
-      font: inherit;
-    }
-    .error-box {
-      background: var(--danger-soft);
-      color: var(--danger-ink);
-      padding: 10px 14px;
-      border-radius: var(--r-sm);
-      font-size: 0.85rem;
-      margin-bottom: var(--sp-4);
-    }
-  </style>
 </head>
-<body>
+<body class="auth-page">
 
-  <div class="invite-card">
-    <h2>Accept Invitation</h2>
-    <p class="muted">Set your display name and password to join your team on Q-NOT.</p>
+  <main class="auth-card">
+    <div class="brand">
+      <span class="brand-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </span>
+      <span class="brand-name">Q-NOT</span>
+    </div>
 
-    <div id="accept-error" class="error-box" hidden></div>
+    <h2 class="tight">Accept your invitation</h2>
+    <p class="lede" id="invite-intro">Checking your invitation…</p>
 
-    <form id="accept-form">
-      <div class="form-group">
-        <label for="name">Full Name</label>
-        <input type="text" id="name" required placeholder="e.g. Alex Morgan">
+    <div id="accept-error" class="inline-error mb-4" hidden></div>
+
+    <!-- Populated from the invitation once verified -->
+    <div id="invite-summary" class="list-stack mb-5" hidden></div>
+
+    <form id="accept-form" class="stack" hidden>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input class="input" type="text" id="name" required autocomplete="name" placeholder="e.g. Alex Morgan">
       </div>
 
-      <div class="form-group">
-        <label for="password">Choose Password</label>
-        <input type="password" id="password" required placeholder="At least 8 characters">
+      <div class="field">
+        <label for="password">Choose a password</label>
+        <input class="input" type="password" id="password" required autocomplete="new-password"
+               minlength="8" placeholder="At least 8 characters">
+        <span class="hint">Minimum 8 characters.</span>
       </div>
 
-      <button type="submit" id="submit-btn" class="btn primary" style="width: 100%; margin-top: 8px;">Complete Registration</button>
+      <div class="field">
+        <label for="password2">Confirm password</label>
+        <input class="input" type="password" id="password2" required autocomplete="new-password">
+      </div>
+
+      <button type="submit" id="submit-btn" class="btn primary block mt-2">Create my account</button>
     </form>
-  </div>
+
+    <p class="fine-print mt-5">
+      Already have an account? <a href="login.html">Sign in</a>
+    </p>
+  </main>
 
   <script type="module" src="assets/pages/accept-invite.js"></script>
 </body>

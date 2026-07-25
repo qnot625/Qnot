@@ -443,15 +443,31 @@ section('appointments (fns 26-28)');
   });
   ok('fn 27 refuses an unfiltered bulk reschedule', unscoped.status === 400, `got ${unscoped.status}`);
 
+  // allowPast is set on both calls because part of today's seeded schedule is
+  // already in the past by the time this runs — whether it is depends on the
+  // wall-clock hour, so without this the assertion would pass or fail by time of day.
   const dry = await call('POST', '/api/appointments/bulk-reschedule', {
-    token: tokens.admin, body: { branchId: 'br_main', shiftMinutes: 60, dryRun: true },
+    token: tokens.admin, body: { branchId: 'br_main', shiftMinutes: 60, dryRun: true, allowPast: true },
   });
-  ok('fn 27 dryRun previews without writing', dry.status === 200 && dry.body.dryRun === true && Array.isArray(dry.body.plan));
+  ok('fn 27 dryRun previews without writing',
+    dry.status === 200 && dry.body.dryRun === true && Array.isArray(dry.body.plan),
+    `got ${dry.status} ${dry.body?.error ?? ''}`);
+
+  // Deterministic check of the past guard. -43000 minutes is ~29.9 days, just
+  // inside the +/-30 day cap, and further back than any seeded appointment.
+  const intoPast = await call('POST', '/api/appointments/bulk-reschedule', {
+    token: tokens.admin, body: { branchId: 'br_main', shiftMinutes: -43000, dryRun: true },
+  });
+  ok('fn 27 refuses to move appointments into the past without allowPast',
+    intoPast.status === 400 && intoPast.body.error.includes('past'),
+    `got ${intoPast.status} ${intoPast.body?.error ?? ''}`);
 
   const real = await call('POST', '/api/appointments/bulk-reschedule', {
     token: tokens.admin, body: { branchId: 'br_main', shiftMinutes: 60, reason: 'smoke test', allowPast: true },
   });
-  ok('fn 27 applies the shift', real.status === 200 && real.body.rescheduled === dry.body.matched);
+  ok('fn 27 applies the shift',
+    real.status === 200 && real.body.rescheduled === dry.body.matched,
+    `got ${real.status}, rescheduled=${real.body?.rescheduled} vs matched=${dry.body?.matched}`);
 
   const bothModes = await call('POST', '/api/appointments/bulk-reschedule', {
     token: tokens.admin, body: { branchId: 'br_main', shiftMinutes: 60, targetDate: '2026-09-01' },

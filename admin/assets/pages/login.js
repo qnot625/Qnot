@@ -13,8 +13,17 @@ export function initLoginPage() {
 
   const params = new URLSearchParams(location.search);
   if (params.has('expired')) {
-    showToast('Your session has expired. Please sign in again.', 'warning');
+    showToast('Your session has expired. Please sign in again.', 'warn');
   }
+
+  // Demo-account shortcuts fill the form so reviewers can switch roles quickly.
+  document.querySelectorAll('.demo-creds button[data-email]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.getElementById('email').value = button.dataset.email;
+      document.getElementById('password').value = 'Admin123!';
+      document.getElementById('password').focus();
+    });
+  });
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -28,9 +37,14 @@ export function initLoginPage() {
     try {
       const res = await api.post('/api/auth/login', { email, password }, { toastError: false });
       setToken(res.token);
-      setSession(res.user, res.token);
+      // Pass the whole payload: it carries organization, permissions and
+      // impersonation state alongside `user`.
+      setSession(res, res.token);
       showToast(`Welcome back, ${res.user.name}`, 'success');
 
+      if (res.mustResetPassword) {
+        showToast('Your password was reset by an administrator — please change it.', 'warn', 8000);
+      }
       const next = params.get('next') || '/index.html';
       setTimeout(() => location.replace(next), 400);
     } catch (err) {

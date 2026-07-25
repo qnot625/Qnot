@@ -68,9 +68,9 @@ async function loadAppointments() {
 
 function openReassignModal(appointmentId) {
   const body = `
-    <div class="form-group">
+    <div class="field">
       <label>Select Staff Member</label>
-      <input type="text" id="reassign-staff-id" class="control" placeholder="Staff User ID">
+      <input type="text" id="reassign-staff-id" class="input" placeholder="Staff User ID">
     </div>
   `;
 
@@ -103,7 +103,7 @@ function openReassignModal(appointmentId) {
 
 async function handleCancelAppointment(appointmentId) {
   const body = `
-    <div class="form-group">
+    <div class="field">
       <label>Cancellation Reason</label>
       <input type="text" id="cancel-reason" required placeholder="e.g. Doctor unavailable">
     </div>
@@ -138,11 +138,11 @@ async function handleCancelAppointment(appointmentId) {
 
 function openBulkRescheduleModal() {
   const body = `
-    <div class="form-group">
+    <div class="field">
       <label>Filter Date</label>
       <input type="date" id="bulk-date" required>
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>Shift Minutes (+ or -)</label>
       <input type="number" id="bulk-shift" value="60" step="15">
     </div>

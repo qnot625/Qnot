@@ -268,13 +268,13 @@ function renderRequestsTable(container) {
 function openInviteModal() {
   const body = `
     <form id="modal-invite-form">
-      <div class="form-group">
+      <div class="field">
         <label>Email Address</label>
         <input type="email" id="invite-email" required placeholder="colleague@organization.com">
       </div>
-      <div class="form-group">
+      <div class="field">
         <label>Assign Role</label>
-        <select id="invite-role" class="control">
+        <select id="invite-role" class="select">
           <option value="receptionist">Receptionist</option>
           <option value="branch_manager">Branch Manager</option>
           <option value="org_admin">Organization Admin</option>
@@ -316,13 +316,13 @@ function openChangeRoleModal(userId) {
   if (!targetUser) return;
 
   const body = `
-    <div class="form-group">
+    <div class="field">
       <label>User</label>
       <input type="text" value="${escapeHtml(targetUser.name)} (${escapeHtml(targetUser.email)})" disabled>
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>New Role</label>
-      <select id="new-role-select" class="control">
+      <select id="new-role-select" class="select">
         <option value="receptionist" ${targetUser.role === 'receptionist' ? 'selected' : ''}>Receptionist</option>
         <option value="branch_manager" ${targetUser.role === 'branch_manager' ? 'selected' : ''}>Branch Manager</option>
         <option value="org_admin" ${targetUser.role === 'org_admin' ? 'selected' : ''}>Org Admin</option>
