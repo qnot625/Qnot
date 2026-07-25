@@ -3,27 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Branches & Services — Q-NOT Admin</title>
+  <title>Branches &amp; Services — Q-NOT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body>
 
   <div id="page-container">
     <div class="top-strip">
-      <h2>Branches & Services</h2>
+      <div>
+        <h2 class="mb-0">Branches &amp; services</h2>
+        <small class="muted">Locations, opening hours, holidays, queue rules and the service catalogue</small>
+      </div>
       <div class="top-strip-actions">
-        <button id="add-branch-btn" class="btn primary">+ Add Branch</button>
-        <button id="add-service-btn" class="btn secondary">+ Add Service</button>
+        <button type="button" id="add-branch-btn" class="btn primary">Add branch</button>
+        <button type="button" id="add-service-btn" class="btn secondary">Add service</button>
       </div>
     </div>
 
-    <div class="tab-bar">
-      <button class="tab-btn active" data-tab="branches">Branches & SLA</button>
-      <button class="tab-btn" data-tab="services">Services Catalog</button>
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="branches" role="tab" aria-selected="true">Branches</button>
+      <button type="button" class="tab-btn" data-tab="services" role="tab" aria-selected="false">Services</button>
     </div>
 
-    <div id="tab-content" class="panel">
-      <div class="muted">Loading branches...</div>
+    <div class="panel flush">
+      <div id="tab-content"></div>
     </div>
   </div>
 

@@ -869,6 +869,8 @@ pre.code { padding: var(--sp-3); overflow-x: auto; white-space: pre-wrap; word-b
 
 /* Tints metadata text amber (audit trail "before/after" values). */
 .warning-ink { color: var(--warning-ink); }
+/* Tints failure detail red (delivery log errors). */
+.danger-ink { color: var(--danger-ink); }
 
 /* Native checkbox in the permission matrix — keeping the real input rather than
    a styled button preserves keyboard and screen-reader behaviour for free. */

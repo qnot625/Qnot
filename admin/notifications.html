@@ -4,25 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Notifications — Q-NOT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body>
 
   <div id="page-container">
     <div class="top-strip">
-      <h2>Notifications & Broadcasts</h2>
+      <div>
+        <h2 class="mb-0">Notifications</h2>
+        <small class="muted">Message templates, broadcasts and delivery history</small>
+      </div>
       <div class="top-strip-actions">
-        <button id="broadcast-btn" class="btn primary">📢 Send Broadcast</button>
+        <button type="button" id="new-template-btn" class="btn secondary">New template</button>
+        <button type="button" id="broadcast-btn" class="btn primary">Send broadcast</button>
       </div>
     </div>
 
-    <div class="tab-bar">
-      <button class="tab-btn active" data-tab="templates">Templates Catalog</button>
-      <button class="tab-btn" data-tab="deliveries">Delivery Log</button>
+    <!-- Set from the API's transportConfigured flag, not assumed. -->
+    <div id="transport-note" hidden></div>
+
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="templates" role="tab" aria-selected="true">Templates</button>
+      <button type="button" class="tab-btn" data-tab="broadcasts" role="tab" aria-selected="false">Broadcasts</button>
+      <button type="button" class="tab-btn" data-tab="deliveries" role="tab" aria-selected="false">Delivery log</button>
     </div>
 
-    <div id="tab-content" class="panel">
-      <div class="muted">Loading notifications...</div>
+    <div class="toolbar hidden" id="delivery-filters">
+      <label class="sr-only" for="delivery-search">Search deliveries</label>
+      <input type="search" id="delivery-search" class="search-box sm" placeholder="Search recipient or error…">
+      <label class="sr-only" for="delivery-channel">Channel</label>
+      <select id="delivery-channel" class="select sm w-auto"></select>
+      <label class="sr-only" for="delivery-status">Status</label>
+      <select id="delivery-status" class="select sm w-auto"></select>
+      <span class="spacer"></span>
+      <small class="muted" id="delivery-summary"></small>
+    </div>
+
+    <div class="panel flush">
+      <div id="tab-content"></div>
     </div>
   </div>
 
