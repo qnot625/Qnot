@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing & Plan — Q-NOT Admin</title>
+  <link rel="stylesheet" href="assets/admin.css">
+  <style>
+    .billing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="page-container">
+    <div class="top-strip">
+      <h2>Billing & Subscription</h2>
+      <div class="top-strip-actions">
+        <button id="change-plan-btn" class="btn primary">Change Plan / Seats</button>
+      </div>
+    </div>
+
+    <div id="billing-content">
+      <div class="billing-grid">
+        <div class="panel">
+          <small class="muted">Current Plan</small>
+          <div id="plan-name" style="font-size: 1.4rem; font-weight: 700; margin: 4px 0;">—</div>
+          <div id="plan-status"></div>
+        </div>
+
+        <div class="panel">
+          <small class="muted">Seat License Usage</small>
+          <div id="active-seats" style="font-size: 1.4rem; font-weight: 700; margin: 4px 0;">—</div>
+        </div>
+
+        <div class="panel">
+          <small class="muted">Branches Limit</small>
+          <div id="branch-count" style="font-size: 1.4rem; font-weight: 700; margin: 4px 0;">—</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Invoice History</h3>
+        <div id="invoices-table">
+          <div class="muted">Loading invoices...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/pages/billing.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizations — Q-NOT Admin</title>
+  <link rel="stylesheet" href="assets/admin.css">
+  <style>
+    .summary-strip {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="page-container">
+    <div class="top-strip">
+      <div>
+        <h2>Organization Management <span class="role-badge superadmin">★ Superadmin</span></h2>
+        <p class="muted">Manage all tenant organizations across the platform.</p>
+      </div>
+    </div>
+
+    <div id="orgs-summary-strip" class="summary-strip"></div>
+
+    <div id="orgs-table-container" class="panel">
+      <div class="muted">Loading organizations...</div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/pages/organizations.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Trail — Q-NOT Admin</title>
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+
+  <div id="page-container">
+    <div class="top-strip">
+      <h2>System Audit Trail</h2>
+      <div class="top-strip-actions">
+        <select id="action-filter" class="control" style="width: 200px;">
+          <option value="all">All Actions</option>
+          <option value="user.update_role">user.update_role</option>
+          <option value="user.suspend">user.suspend</option>
+          <option value="permissions.update">permissions.update</option>
+          <option value="queue.override">queue.override</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="audit-table-host" class="panel">
+      <div class="muted">Loading audit log...</div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/pages/audit.js"></script>
+</body>
+</html>

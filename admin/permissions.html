@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Permissions Matrix — Q-NOT Admin</title>
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+
+  <div id="page-container">
+    <div class="top-strip">
+      <div>
+        <h2>Role & Capability Matrix</h2>
+        <p class="muted">Capabilities gate endpoints dynamically. Changes take effect immediately across active sessions.</p>
+      </div>
+      <div class="top-strip-actions">
+        <button id="reset-matrix-btn" class="btn secondary">Reset to Defaults</button>
+        <button id="save-matrix-btn" class="btn primary">Save Matrix Changes</button>
+      </div>
+    </div>
+
+    <div id="matrix-container" class="panel">
+      <div class="muted">Loading permission matrix...</div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/pages/permissions.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Queue Monitor — Q-NOT Admin</title>
+  <link rel="stylesheet" href="assets/admin.css">
+  <style>
+    .queue-kanban {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 1000px) {
+      .queue-kanban { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .queue-kanban { grid-template-columns: 1fr; }
+    }
+    .kanban-col {
+      background: var(--canvas);
+      border-radius: var(--r-panel);
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+    .kanban-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chip-count {
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 0.8rem;
+      border-radius: var(--r-pill);
+      padding: 2px 8px;
+    }
+    .ticket-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-1);
+    }
+    .ticket-card.priority {
+      border-left: 4px solid var(--purple);
+    }
+    .alert-banner {
+      background: var(--danger-soft);
+      color: var(--danger-ink);
+      padding: 10px 16px;
+      border-radius: var(--r-sm);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="page-container">
+    <div class="top-strip">
+      <h2>Live Queue Board</h2>
+      <div class="top-strip-actions">
+        <button id="call-next-btn" class="btn primary">📢 Call Next Ticket</button>
+        <button id="walkin-ticket-btn" class="btn secondary">+ Walk-in Ticket</button>
+        <button id="refresh-queue-btn" class="btn secondary">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div id="queue-alert-box" class="alert-banner" hidden></div>
+
+    <div id="queue-board-host">
+      <div class="muted">Loading queue board...</div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/pages/queue.js"></script>
+</body>
+</html>

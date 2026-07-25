@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events & Check-in — Q-NOT Admin</title>
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+
+  <div id="page-container">
+    <div class="top-strip">
+      <h2>Events & Guest Scanner</h2>
+      <div class="top-strip-actions">
+        <button id="verify-guest-btn" class="btn primary">🎟️ Guest Scanner</button>
+        <button id="create-event-btn" class="btn secondary">+ Create Event</button>
+      </div>
+    </div>
+
+    <div id="events-table-host" class="panel">
+      <div class="muted">Loading events...</div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/pages/events.js"></script>
+</body>
+</html>

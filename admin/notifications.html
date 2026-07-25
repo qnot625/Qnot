@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — Q-NOT Admin</title>
+  <link rel="stylesheet" href="assets/admin.css">
+  <style>
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border: none;
+      background: none;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--purple);
+      border-bottom-color: var(--purple);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="page-container">
+    <div class="top-strip">
+      <h2>Notifications & Broadcasts</h2>
+      <div class="top-strip-actions">
+        <button id="broadcast-btn" class="btn primary">📢 Send Broadcast</button>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="templates">Templates Catalog</button>
+      <button class="tab-btn" data-tab="deliveries">Delivery Log</button>
+    </div>
+
+    <div id="tab-content" class="panel">
+      <div class="muted">Loading notifications...</div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/pages/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accept Invitation — Q-NOT Admin</title>
+  <link rel="stylesheet" href="assets/admin.css">
+  <style>
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      background: var(--canvas);
+    }
+    .invite-card {
+      width: 100%;
+      max-width: 440px;
+      padding: var(--sp-8);
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--r-panel);
+      box-shadow: var(--shadow-2);
+    }
+    .form-group {
+      margin-bottom: var(--sp-4);
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px var(--sp-4);
+      border: 1px solid var(--border);
+      border-radius: var(--r-input);
+      font: inherit;
+    }
+    .error-box {
+      background: var(--danger-soft);
+      color: var(--danger-ink);
+      padding: 10px 14px;
+      border-radius: var(--r-sm);
+      font-size: 0.85rem;
+      margin-bottom: var(--sp-4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="invite-card">
+    <h2>Accept Invitation</h2>
+    <p class="muted">Set your display name and password to join your team on Q-NOT.</p>
+
+    <div id="accept-error" class="error-box" hidden></div>
+
+    <form id="accept-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required placeholder="e.g. Alex Morgan">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Choose Password</label>
+        <input type="password" id="password" required placeholder="At least 8 characters">
+      </div>
+
+      <button type="submit" id="submit-btn" class="btn primary" style="width: 100%; margin-top: 8px;">Complete Registration</button>
+    </form>
+  </div>
+
+  <script type="module" src="assets/pages/accept-invite.js"></script>
+</body>
+</html>

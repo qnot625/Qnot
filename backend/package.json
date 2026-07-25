@@ -1,0 +1,20 @@
+{
+  "name": "qnot-admin-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Q-NOT admin dashboard API + static host for the admin UI.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "seed": "node src/seed.js --force",
+    "smoke": "node scripts/smoke.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users & Access — Q-NOT Admin</title>
+  <link rel="stylesheet" href="assets/admin.css">
+  <style>
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border: none;
+      background: none;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--purple);
+      border-bottom-color: var(--purple);
+    }
+    .badge {
+      background: var(--purple);
+      color: white;
+      font-size: 0.72rem;
+      border-radius: var(--r-pill);
+      padding: 2px 6px;
+      margin-left: 4px;
+    }
+    .controls-strip {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="page-container">
+    <div class="top-strip">
+      <h2>Users & Access Management</h2>
+      <div class="top-strip-actions">
+        <button id="invite-user-btn" class="btn primary">+ Invite User</button>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="users">Active Users</button>
+      <button class="tab-btn" data-tab="invites">Invitations</button>
+      <button class="tab-btn" data-tab="requests">Role Requests <span id="pending-requests-badge" class="badge" hidden>0</span></button>
+    </div>
+
+    <div class="controls-strip">
+      <input type="text" id="user-search" class="control" placeholder="Search by name or email..." style="max-width: 300px;">
+      <select id="role-filter" class="control" style="max-width: 180px;">
+        <option value="all">All Roles</option>
+        <option value="receptionist">Receptionist</option>
+        <option value="branch_manager">Branch Manager</option>
+        <option value="org_admin">Org Admin</option>
+        <option value="superadmin">Superadmin</option>
+      </select>
+    </div>
+
+    <div id="tab-content" class="panel">
+      <!-- Data table dynamically loaded -->
+      <div class="muted">Loading users...</div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/pages/users.js"></script>
+</body>
+</html>
