@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="About Q-NOT - Smart Queue Management, Appointment Booking & Event Platform." />
+    <title>Q-NOT | About Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/index.css" />
+    <style>
+      :root {
+        --purple: #6c3ce9;
+        --purple-dark: #5228cc;
+        --purple-soft: #ede9fd;
+        --brown: #6f4e37;
+        --brown-soft: #f5ede6;
+        --charcoal: #1e1e1e;
+        --canvas: #fafafa;
+        --card: #f5f5f5;
+        --border: #e5e5e5;
+        --muted: #6b7280;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --info: #3b82f6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: var(--canvas);
+        color: var(--charcoal);
+        line-height: 1.5;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .page-shell {
+        min-height: 100vh;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border);
+        transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .topbar.scrolled {
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-bottom-color: rgba(229, 229, 229, 0.9);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .nav-inner,
+      .hero-section,
+      .stats-section,
+      .features-section,
+      .process-section,
+      .testimonials-section,
+      .faq-section,
+      .cta-section,
+      .footer-grid,
+      .footer-bottom,
+      .about-content-container {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--charcoal);
+        font-weight: 700;
+      }
+
+      .brand-icon {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        background: var(--purple);
+        color: white;
+      }
+
+      .brand-name {
+        font-size: 1.15rem;
+      }
+
+      .nav-links,
+      .nav-actions,
+      .cta-row,
+      .footer-links,
+      .footer-grid {
+        display: flex;
+      }
+
+      .nav-links {
+        gap: 24px;
+      }
+
+      .nav-links a,
+      .footer-grid a,
+      .footer-links a {
+        color: var(--muted);
+        font-size: 0.92rem;
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--purple);
+        font-weight: 600;
+      }
+
+      .nav-actions {
+        gap: 12px;
+        align-items: center;
+      }
+
+      .primary-button,
+      .secondary-button,
+      .link-button,
+      .leave-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        font-weight: 600;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
+      }
+
+      .primary-button {
+        padding: 12px 18px;
+        background: var(--purple);
+        color: white;
+        border: none;
+        box-shadow: 0 12px 30px rgba(108, 60, 233, 0.24);
+      }
+
+      .primary-button:hover {
+        background: var(--purple-dark);
+        transform: translate3d(0, -2px, 0) scale(1.01);
+        box-shadow: 0 16px 36px rgba(108, 60, 233, 0.32);
+      }
+
+      .secondary-button {
+        padding: 12px 18px;
+        background: white;
+        color: var(--brown);
+        border: 1px solid rgba(111, 78, 55, 0.3);
+      }
+
+      .secondary-button:hover {
+        background: #fdfbf7;
+        border-color: rgba(111, 78, 55, 0.5);
+        transform: translate3d(0, -2px, 0) scale(1.01);
+        box-shadow: 0 8px 20px rgba(111, 78, 55, 0.12);
+      }
+
+      .secondary-button.reverse {
+        color: white;
+        border-color: rgba(255, 255, 255, 0.35);
+        background: transparent;
+      }
+
+      .secondary-button.reverse:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.6);
+      }
+
+      .link-button {
+        padding: 10px 14px;
+        color: var(--muted);
+      }
+
+      .link-button:hover {
+        color: var(--charcoal);
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .menu-toggle span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        margin: 4px auto;
+        background: var(--charcoal);
+      }
+
+      .mobile-menu {
+        display: none;
+        padding: 0 16px 18px;
+        gap: 10px;
+        flex-direction: column;
+      }
+
+      .mobile-menu.open {
+        display: flex;
+      }
+
+      .hero-section {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 48px;
+        padding: 72px 0 88px;
+      }
+
+      .hero-copy h1 {
+        margin: 18px 0 16px;
+        font-size: clamp(2.8rem, 6vw, 4.5rem);
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+      }
+
+      .hero-copy h1 span {
+        background: linear-gradient(135deg, var(--purple), #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-copy p,
+      .section-heading p,
+      .feature-card p,
+      .process-card p,
+      .testimonial-card p,
+      .site-footer p,
+      .timeline-desc {
+        color: var(--muted);
+      }
+
+      .pill-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: var(--purple-soft);
+        color: var(--purple);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .cta-row {
+        gap: 14px;
+        margin-top: 24px;
+        flex-wrap: wrap;
+      }
+
+      .hero-card,
+      .feature-card,
+      .testimonial-card,
+      .process-card,
+      .stat-card,
+      .timeline-card,
+      .mission-box {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+      }
+
+      .hero-card {
+        position: relative;
+        padding: 28px;
+        box-shadow: 0 20px 60px rgba(108, 60, 233, 0.08);
+      }
+
+      .stats-section {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        padding: 28px 0 54px;
+      }
+
+      .stat-card {
+        text-align: center;
+        padding: 22px 12px;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .stat-card:hover {
+        transform: translate3d(0, -4px, 0);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+        border-color: rgba(108, 60, 233, 0.25);
+      }
+
+      .stat-card strong {
+        display: block;
+        font-size: clamp(1.6rem, 4vw, 2.5rem);
+        color: var(--charcoal);
+      }
+
+      .stat-card span {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .features-section,
+      .process-section,
+      .testimonials-section,
+      .faq-section,
+      .cta-section,
+      .about-section {
+        padding: 84px 0;
+      }
+
+      .section-heading {
+        text-align: center;
+        margin-bottom: 36px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin: 18px 0 8px;
+        color: var(--charcoal);
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .feature-card {
+        padding: 24px;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+      }
+
+      .feature-card:hover {
+        transform: translate3d(0, -6px, 0);
+        box-shadow: 0 20px 40px rgba(108, 60, 233, 0.12);
+        border-color: rgba(108, 60, 233, 0.28);
+      }
+
+      .feature-icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        margin-bottom: 14px;
+        font-size: 1.3rem;
+      }
+
+      .feature-icon.purple { background: var(--purple-soft); color: var(--purple); }
+      .feature-icon.brown { background: var(--brown-soft); color: var(--brown); }
+      .feature-icon.green { background: #d1fae5; color: var(--success); }
+      .feature-icon.amber { background: #fef3c7; color: #d97706; }
+      .feature-icon.blue { background: #dbeafe; color: var(--info); }
+      .feature-icon.pink { background: #fce7f3; color: #db2777; }
+
+      .feature-card h3 {
+        margin: 0 0 8px;
+        font-size: 1.15rem;
+        color: var(--charcoal);
+      }
+
+      /* Mission Banner Box */
+      .mission-box {
+        position: relative;
+        background: linear-gradient(135deg, #18122b 0%, #2a1659 100%);
+        color: white;
+        padding: 56px 48px;
+        overflow: hidden;
+        margin: 20px 0 60px;
+        box-shadow: 0 20px 50px rgba(108, 60, 233, 0.18);
+      }
+
+      .mission-box::before {
+        content: '';
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.35) 0%, transparent 70%);
+        pointer-events: none;
+      }
+
+      .mission-content {
+        position: relative;
+        z-index: 2;
+        max-width: 820px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .mission-content h2 {
+        font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+        font-weight: 700;
+        margin: 16px 0;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        color: white;
+      }
+
+      .mission-content p {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.82);
+        line-height: 1.6;
+        margin: 0 auto 28px;
+      }
+
+      /* Industry Section Styling */
+      .industry-section {
+        background: var(--purple);
+        padding: 84px 0;
+      }
+
+      .section-heading.light h2,
+      .section-heading.light p,
+      .industry-item span {
+        color: white;
+      }
+
+      .industry-grid {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .industry-item {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+        min-height: 140px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 2.1rem;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .industry-item:hover {
+        transform: translate3d(0, -4px, 0);
+        background: rgba(255, 255, 255, 0.18);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Product Timeline System */
+      .timeline-wrapper {
+        position: relative;
+        max-width: 900px;
+        margin: 40px auto 0;
+      }
+
+      .timeline-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        background: var(--border);
+        transform: translateX(-50%);
+      }
+
+      .timeline-item {
+        position: relative;
+        display: flex;
+        justify-content: flex-end;
+        padding-bottom: 36px;
+        width: 50%;
+      }
+
+      .timeline-item:nth-child(even) {
+        align-self: flex-end;
+        margin-left: 50%;
+        justify-content: flex-start;
+      }
+
+      .timeline-dot {
+        position: absolute;
+        top: 20px;
+        right: -9px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--purple);
+        border: 4px solid white;
+        box-shadow: 0 0 0 2px var(--purple);
+        z-index: 2;
+      }
+
+      .timeline-item:nth-child(even) .timeline-dot {
+        right: auto;
+        left: -9px;
+      }
+
+      .timeline-card {
+        width: calc(100% - 32px);
+        padding: 22px;
+        margin-right: 32px;
+      }
+
+      .timeline-item:nth-child(even) .timeline-card {
+        margin-right: 0;
+        margin-left: 32px;
+      }
+
+      .timeline-year {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--purple-soft);
+        color: var(--purple);
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .timeline-card h3 {
+        margin: 0 0 6px;
+        font-size: 1.1rem;
+        color: var(--charcoal);
+      }
+
+      .timeline-card p {
+        margin: 0;
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+
+      /* CTA Box */
+      .cta-box {
+        padding: 46px;
+        text-align: center;
+        border-radius: 28px;
+        background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+        color: white;
+      }
+
+      .cta-box h2 {
+        margin: 18px 0 10px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: white;
+      }
+
+      .cta-box p {
+        max-width: 680px;
+        margin: 0 auto;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .cta-icon {
+        width: 64px;
+        height: 64px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.2);
+        font-size: 2rem;
+      }
+
+      .center {
+        justify-content: center;
+      }
+
+      .site-footer {
+        width: 100%;
+        background: var(--charcoal);
+        color: white;
+        padding: 60px 0 24px;
+        border-radius: 28px 28px 0 0;
+      }
+
+      .footer-grid {
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+
+      .footer-grid > div {
+        flex: 1 1 180px;
+      }
+
+      .footer-grid h4 {
+        margin-top: 0;
+        margin-bottom: 14px;
+        color: white;
+      }
+
+      .footer-grid a,
+      .footer-bottom span,
+      .footer-links a {
+        display: block;
+        margin-bottom: 8px;
+        color: rgba(255, 255, 255, 0.58);
+      }
+
+      .footer-grid a:hover,
+      .footer-links a:hover {
+        color: white;
+      }
+
+      .footer-bottom {
+        margin: 28px auto 0;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links {
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      /* Motion & Animation Helpers */
+      .hero-fade-item {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0);
+        animation: heroItemFadeIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: calc(var(--item-index, 0) * 110ms + 100ms);
+      }
+
+      .hero-fade-card {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) scale(0.97);
+        animation: heroCardFadeIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 350ms;
+      }
+
+      @keyframes heroItemFadeIn {
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+
+      @keyframes heroCardFadeIn {
+        to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0);
+        transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+
+      .reveal.is-revealed {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      @media (max-width: 900px) {
+        .hero-section {
+          grid-template-columns: 1fr;
+        }
+        .feature-grid,
+        .industry-grid,
+        .stats-section {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .nav-links,
+        .desktop-only {
+          display: none;
+        }
+        .menu-toggle {
+          display: inline-block;
+        }
+        .timeline-wrapper::before {
+          left: 18px;
+        }
+        .timeline-item,
+        .timeline-item:nth-child(even) {
+          width: 100%;
+          margin-left: 0;
+          padding-left: 48px;
+          justify-content: flex-start;
+        }
+        .timeline-dot,
+        .timeline-item:nth-child(even) .timeline-dot {
+          left: 9px;
+          right: auto;
+        }
+        .timeline-card,
+        .timeline-item:nth-child(even) .timeline-card {
+          width: 100%;
+          margin-left: 0;
+          margin-right: 0;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .feature-grid,
+        .industry-grid,
+        .stats-section {
+          grid-template-columns: 1fr;
+        }
+        .mission-box {
+          padding: 32px 20px;
+        }
+        .cta-box {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- 1. NAVIGATION BAR -->
+      <nav class="topbar">
+        <div class="nav-inner">
+          <a class="brand" href="index.html">
+            <span class="brand-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </span>
+            <span class="brand-name">Q-NOT</span>
+          </a>
+
+          <div class="nav-links">
+            <a href="index.html#features">Features</a>
+            <a href="index.html#industries">Industries</a>
+            <a href="index.html#pricing">Pricing</a>
+            <a href="about.html" class="active">About</a>
+            <a href="dashboard.html">Dashboard</a>
+          </div>
+
+          <div class="nav-actions desktop-only">
+            <a class="link-button" href="login.html">Sign In</a>
+            <a class="primary-button" href="signup.html">Get Started</a>
+          </div>
+
+          <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" id="menuToggleBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenuNav">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#industries">Industries</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="about.html">About</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a class="link-button" href="login.html">Sign In</a>
+          <a class="primary-button" href="signup.html">Get Started</a>
+        </div>
+      </nav>
+
+      <main>
+        <!-- 1. HERO SECTION -->
+        <section class="hero-section">
+          <div class="hero-copy">
+            <div class="pill-badge hero-fade-item" style="--item-index: 0;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>About Q-NOT</span>
+            </div>
+            <h1 class="hero-fade-item" style="--item-index: 1;">Built to Eliminate Waiting.<br /><span>Engineered for Flow.</span></h1>
+            <p class="hero-fade-item" style="--item-index: 2;">
+              Q-NOT is an operational intelligence platform that replaces physical queues and chaotic waiting rooms with seamless virtual scheduling, real-time arrival alerts, and intelligent visitor routing.
+            </p>
+            <div class="cta-row hero-fade-item" style="--item-index: 3;">
+              <a class="primary-button" href="#why-qnot">Our Story</a>
+              <a class="secondary-button" href="signup.html">Get Started Free</a>
+            </div>
+          </div>
+
+          <div class="hero-card hero-fade-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+              <div>
+                <small class="muted" style="display: block; font-size: 0.78rem;">Platform Impact</small>
+                <strong style="font-size: 1.4rem; color: var(--charcoal);">Global Operational Scale</strong>
+              </div>
+              <span class="pill-badge" style="background: #d1fae5; color: #059669;">Verified SLA</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;">
+              <div style="background: var(--canvas); padding: 14px; border-radius: 14px; border: 1px solid var(--border);">
+                <small class="muted" style="display: block; font-size: 0.74rem;">Hours Saved Globally</small>
+                <strong style="font-size: 1.5rem; color: var(--purple);" data-counter="14.2M+">14.2M+</strong>
+              </div>
+              <div style="background: var(--canvas); padding: 14px; border-radius: 14px; border: 1px solid var(--border);">
+                <small class="muted" style="display: block; font-size: 0.74rem;">Average Wait Reduction</small>
+                <strong style="font-size: 1.5rem; color: var(--success);" data-counter="60%">60%</strong>
+              </div>
+            </div>
+
+            <div style="background: var(--canvas); padding: 16px; border-radius: 14px; border: 1px solid var(--border);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-size: 0.82rem; font-weight: 600;">System Throughput Efficiency</span>
+                <span style="font-size: 0.82rem; font-weight: 700; color: var(--purple);">99.9% Optimal</span>
+              </div>
+              <div style="height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+                <div style="height: 100%; width: 94%; background: linear-gradient(90deg, var(--purple), #8b5cf6); border-radius: 999px;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATS BAR -->
+        <section class="stats-section">
+          <div class="stat-card"><strong data-counter="2.4M+">2.4M+</strong><span>Visitors Routed</span></div>
+          <div class="stat-card"><strong data-counter="18K+">18K+</strong><span>Active Workspaces</span></div>
+          <div class="stat-card"><strong data-counter="99.9%">99.9%</strong><span>Guaranteed Uptime</span></div>
+          <div class="stat-card"><strong data-counter="4">4</strong><span>Global Continents</span></div>
+        </section>
+
+        <!-- 2. WHY Q-NOT EXISTS -->
+        <section id="why-qnot" class="about-section">
+          <div class="section-heading">
+            <div class="pill-badge">Why Q-NOT Exists</div>
+            <h2>The World Spends 3.7 Billion Hours Standing in Line</h2>
+            <p>Physical waiting is friction. It wastes human potential, overwhelms service staff, and damages customer trust. We set out to fix it.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="feature-icon purple">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <h3>Physical Queue Friction</h3>
+              <p>Crowded lobbies, unpredictable delays, and lack of line transparency strain both customers and front-desk staff in banks, hospitals, and public services.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon brown">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              </div>
+              <h3>Virtual Waiting Rooms</h3>
+              <p>By virtualizing the queue, visitors join from their phone, track live ETAs, and arrive only when their counter or doctor is ready to serve them.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon green">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              </div>
+              <h3>Operational Clarity</h3>
+              <p>Managers get real-time visitor flow metrics, staff load distribution, and predictive bottleneck alerts across all branches in one dashboard.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. MISSION -->
+        <section class="about-section" style="padding-top: 0;">
+          <div class="mission-box">
+            <div class="mission-content">
+              <div class="pill-badge" style="background: rgba(255, 255, 255, 0.15); color: white; border: 1px solid rgba(255, 255, 255, 0.25);">Our Mission</div>
+              <h2>To eliminate physical waiting lines across every essential organization globally.</h2>
+              <p>
+                We build intelligent scheduling, virtual queuing, and event check-in technology that respects human time, empowers operational teams, and makes visiting any location seamless.
+              </p>
+              <div class="cta-row center">
+                <a class="primary-button" href="signup.html">Join Our Mission</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. WHAT MAKES Q-NOT DIFFERENT -->
+        <section class="about-section">
+          <div class="section-heading">
+            <div class="pill-badge">The Q-NOT Edge</div>
+            <h2>What Makes Q-NOT Different</h2>
+            <p>Engineered from the ground up for high-throughput, multi-branch operations and effortless customer experiences.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="feature-icon purple">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
+              <h3>Unified Visitor Engine</h3>
+              <p>Appointments, walk-ins, virtual queues, and event guest lists managed in one synchronized system — eliminating double bookings and line conflicts.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon green">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <h3>Sub-Second Check-In</h3>
+              <p>Instant QR code scanning at front desks, geofenced mobile check-ins, or self-service kiosks ensure zero gate friction for arriving guests.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon amber">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              </div>
+              <h3>Predictive ETA Engine</h3>
+              <p>Dynamic wait-time algorithms calculate real-time queue velocity based on active staff counters, historic service duration, and walk-in rates.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon blue">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <h3>Enterprise Security</h3>
+              <p>SOC 2 Type II compliant with AES-256 encryption at rest and in transit, multi-tenant role permissions, and full GDPR privacy alignment.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon pink">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </div>
+              <h3>Multi-Channel Alerts</h3>
+              <p>Automated SMS, email, and push notifications keep visitors updated on their line position, buffer time, and counter assignment.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon brown">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              </div>
+              <h3>Q-Guide AI Assistant</h3>
+              <p>Native conversational AI guides staff and managers through queue configuration, branch setup, analytics reporting, and visitor troubleshooting.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. VALUES -->
+        <section class="about-section" style="background: #f4f2fd; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+          <div class="about-content-container">
+            <div class="section-heading">
+              <div class="pill-badge">Our Values</div>
+              <h2>Principles That Drive Us</h2>
+              <p>The core convictions that guide every line of code we write and every decision we make.</p>
+            </div>
+
+            <div class="feature-grid">
+              <article class="feature-card">
+                <h3>01. Respect Human Time</h3>
+                <p>Time is non-renewable. Every feature we create aims to eliminate wasted waiting minutes and return productivity to people.</p>
+              </article>
+
+              <article class="feature-card">
+                <h3>02. Operational Clarity</h3>
+                <p>We empower front-line teams and executives with clear, real-time operational data to make confident service decisions.</p>
+              </article>
+
+              <article class="feature-card">
+                <h3>03. Inclusive Accessibility</h3>
+                <p>Virtual queuing must work effortlessly for everyone — regardless of smartphone access, age, language, or physical ability.</p>
+              </article>
+
+              <article class="feature-card">
+                <h3>04. Uncompromising Reliability</h3>
+                <p>Hospitals and essential financial services depend on Q-NOT daily. Failsafe uptime and sub-second responsiveness are mandatory.</p>
+              </article>
+
+              <article class="feature-card">
+                <h3>05. Privacy by Design</h3>
+                <p>Visitor data belongs to the customer and the organization. We maintain strict privacy protections and zero third-party data selling.</p>
+              </article>
+
+              <article class="feature-card">
+                <h3>06. Continuous Innovation</h3>
+                <p>We continuously refine our queueing models and AI capabilities to stay ahead of physical visitor operational challenges.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. WHO WE BUILD FOR -->
+        <section id="industries" class="industry-section">
+          <div class="section-heading light">
+            <h2>Who We Build For</h2>
+            <p>Designed for organizations of every scale — from single-desk clinics to multi-national networks.</p>
+          </div>
+          <div class="industry-grid">
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 9h6M12 6v6"></path></svg><span>Hospitals</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="21" x2="21" y2="21"></line><line x1="3" y1="10" x2="21" y2="10"></line><polyline points="12 3 3 10 21 10"></polyline><line x1="6" y1="10" x2="6" y2="21"></line><line x1="10" y1="10" x2="10" y2="21"></line><line x1="14" y1="10" x2="14" y2="21"></line><line x1="18" y1="10" x2="18" y2="21"></line></svg><span>Banks</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22h20M4 11v8M9 11v8M15 11v8M20 11v8M12 2L2 8h20L12 2z"></path></svg><span>Government</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg><span>Universities</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2v20M18 8A6 6 0 0 0 6 8v14M6 2v6"></path></svg><span>Restaurants</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg><span>Salons</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"></path></svg><span>Event Venues</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Retail Chains</span></div>
+          </div>
+        </section>
+
+        <!-- 7. VISION -->
+        <section class="about-section">
+          <div class="about-content-container">
+            <div class="section-heading">
+              <div class="pill-badge">Future Vision</div>
+              <h2>A Future Where Physical Queues Are Obsolete</h2>
+              <p>We envision smart cities and institutions where arrival is fully synchronized, waiting rooms are transformed into lounge spaces, and every service interaction happens right on time.</p>
+            </div>
+
+            <div style="background: white; border: 1px solid var(--border); border-radius: 24px; padding: 36px; box-shadow: 0 12px 36px rgba(108, 60, 233, 0.06); max-width: 860px; margin: 0 auto; text-align: center;">
+              <div style="width: 56px; height: 56px; border-radius: 18px; background: var(--purple-soft); color: var(--purple); display: grid; place-items: center; margin: 0 auto 16px; font-size: 1.5rem;">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <h3 style="font-size: 1.4rem; margin: 0 0 12px;">Autonomous Visitor Flow Optimization</h3>
+              <p class="muted" style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
+                By combining real-time geofence check-ins, AI-driven counter load balancing, and unified customer profiles, Q-NOT is creating the standard infrastructure for modern physical operations.
+              </p>
+              <a class="primary-button" href="signup.html">Explore Q-NOT Workspace</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. PRODUCT TIMELINE -->
+        <section class="about-section" style="background: #fafafa;">
+          <div class="about-content-container">
+            <div class="section-heading">
+              <div class="pill-badge">Our Evolution</div>
+              <h2>Product Milestone Timeline</h2>
+              <p>How Q-NOT grew from a targeted virtual queue tool into a global operational platform.</p>
+            </div>
+
+            <div class="timeline-wrapper">
+              <!-- Item 1 -->
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <span class="timeline-year">2023</span>
+                  <h3>Platform Inception</h3>
+                  <p class="timeline-desc">First virtual queue engine deployed in outpatient clinics to eliminate crowded waiting rooms during peak hours.</p>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <span class="timeline-year">2024</span>
+                  <h3>Multi-Branch & Workspace Architecture</h3>
+                  <p class="timeline-desc">Launched organization workspace controls, multi-role team management, and automated SMS queue notifications.</p>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <span class="timeline-year">2025</span>
+                  <h3>Event Ticketing & Sub-Second Check-In</h3>
+                  <p class="timeline-desc">Integrated event registration, QR ticket validation, geofenced customer check-ins, and enterprise SAML SSO.</p>
+                </div>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <span class="timeline-year">2026</span>
+                  <h3>Q-Guide AI & Global Expansion</h3>
+                  <p class="timeline-desc">Introduced native Q-Guide conversational operational intelligence and crossed 2.4 million visitors served globally.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. TRUST & SECURITY -->
+        <section class="about-section">
+          <div class="about-content-container">
+            <div class="section-heading">
+              <div class="pill-badge">Trust & Security</div>
+              <h2>Engineered for Mission-Critical Reliability</h2>
+              <p>Hospitals, banks, and public institutions rely on Q-NOT daily. We build for zero downtime and maximum data security.</p>
+            </div>
+
+            <div class="stats-section" style="padding: 0;">
+              <div class="stat-card">
+                <strong>99.9%</strong>
+                <span>Uptime SLA</span>
+              </div>
+              <div class="stat-card">
+                <strong>256-Bit</strong>
+                <span>AES Encryption</span>
+              </div>
+              <div class="stat-card">
+                <strong>SOC 2</strong>
+                <span>Type II Aligned</span>
+              </div>
+              <div class="stat-card">
+                <strong>GDPR</strong>
+                <span>Privacy Standard</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. FINAL CTA -->
+        <section class="cta-section">
+          <div class="cta-box">
+            <div class="cta-icon">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            </div>
+            <h2>Ready to eliminate waiting?</h2>
+            <p>Join 18,000+ organizations that trust Q-NOT to serve their customers faster.</p>
+            <div class="cta-row center">
+              <a class="primary-button light" href="signup.html">Start Free Trial</a>
+              <a class="secondary-button reverse" href="dashboard.html">Explore Live Dashboard</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- SITE FOOTER -->
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div>
+            <a class="brand footer-brand" href="index.html">
+              <span class="brand-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </span>
+              <span class="brand-name">Q-NOT</span>
+            </a>
+            <p>Smart queue management, appointment booking, and event management platform.</p>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <a href="index.html#features">Features</a>
+            <a href="index.html#pricing">Pricing</a>
+            <a href="#">Security</a>
+            <a href="#">Changelog</a>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <a href="about.html">About Us</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Press</a>
+          </div>
+          <div>
+            <h4>Support</h4>
+            <a href="#">Help Center</a>
+            <a href="#">API Docs</a>
+            <a href="#">Status</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Q-NOT. All rights reserved.</span>
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Client Interactive Behavior & Q-Guide Assistant Initialization -->
+    <script type="module">
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('menuToggleBtn');
+      const mobileNav = document.getElementById('mobileMenuNav');
+
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = mobileNav.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      // Sticky topbar shadow on scroll
+      const topbar = document.querySelector('.topbar');
+      if (topbar) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 20) {
+            topbar.classList.add('scrolled');
+          } else {
+            topbar.classList.remove('scrolled');
+          }
+        }, { passive: true });
+      }
+
+      // Intersection Observer for scroll animations
+      const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -30px 0px' };
+      const revealElements = document.querySelectorAll('.feature-card, .timeline-card, .stat-card, .section-heading, .mission-box');
+
+      revealElements.forEach(el => el.classList.add('reveal'));
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        revealElements.forEach(el => observer.observe(el));
+      } else {
+        revealElements.forEach(el => el.classList.add('is-revealed'));
+      }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
