@@ -1,5 +1,6 @@
 import { initQGuide } from './qguide.js';
 
+initQGuide();
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initQGuide);
 } else {
