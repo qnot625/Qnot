@@ -3,22 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Events & Check-in — Q-NOT Admin</title>
+  <title>Events &amp; Check-in — Q-NOT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body>
 
   <div id="page-container">
     <div class="top-strip">
-      <h2>Events & Guest Scanner</h2>
+      <div>
+        <h2 class="mb-0">Events &amp; guests</h2>
+        <small class="muted">Registration, capacity and gate check-in</small>
+      </div>
       <div class="top-strip-actions">
-        <button id="verify-guest-btn" class="btn primary">🎟️ Guest Scanner</button>
-        <button id="create-event-btn" class="btn secondary">+ Create Event</button>
+        <button type="button" id="verify-guest-btn" class="btn primary">Check in a guest</button>
+        <button type="button" id="create-event-btn" class="btn secondary">Create event</button>
       </div>
     </div>
 
-    <div id="events-table-host" class="panel">
-      <div class="muted">Loading events...</div>
+    <div class="toolbar">
+      <label class="sr-only" for="event-search">Search events</label>
+      <input class="search-box sm" type="search" id="event-search" placeholder="Search events…">
+      <label class="sr-only" for="event-status-filter">Status</label>
+      <select class="select sm w-auto" id="event-status-filter">
+        <option value="">All statuses</option>
+        <option value="draft">Draft</option>
+        <option value="published">Published</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+      <span class="spacer"></span>
+      <small class="muted" id="event-count"></small>
+    </div>
+
+    <div class="panel flush">
+      <div id="events-table-host"></div>
     </div>
   </div>
 

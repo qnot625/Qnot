@@ -27,6 +27,27 @@ const pass = (msg) => { checks += 1; console.log(`  ok   ${msg}`); };
 const section = (name) => console.log(`\n── ${name}`);
 
 const read = (f) => fs.readFileSync(f, 'utf8');
+
+/** Replaces every `${ ... }` with a single X, respecting nested braces. */
+function collapseInterpolations(src) {
+  let out = '';
+  for (let i = 0; i < src.length; i += 1) {
+    if (src[i] === '$' && src[i + 1] === '{') {
+      let depth = 1;
+      let j = i + 2;
+      while (j < src.length && depth > 0) {
+        if (src[j] === '{') depth += 1;
+        else if (src[j] === '}') depth -= 1;
+        j += 1;
+      }
+      out += 'X';
+      i = j - 1;
+    } else {
+      out += src[i];
+    }
+  }
+  return out;
+}
 const walk = (dir, out = []) => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, entry.name);
@@ -223,9 +244,10 @@ section('API paths match server routes');
 
   const seen = new Map();
   for (const file of jsFiles) {
-    // Collapse ${...} first — an interpolation can itself contain quotes
-    // (e.g. `${branchId || 'default'}`), which would truncate the match.
-    const src = read(file).replace(/\$\{[^}]*\}/g, 'X');
+    // Collapse ${...} first. An interpolation can contain quotes
+    // (`${branchId || 'default'}`) or an object literal (`${qs({ days })}`),
+    // so this counts braces rather than pattern-matching.
+    const src = collapseInterpolations(read(file));
     for (const m of src.matchAll(/['"`](\/api\/[^'"`?\s]*)/g)) {
       const raw = m[1].replace(/\/$/, '');
       if (!raw.startsWith('/api/')) continue;
@@ -236,7 +258,10 @@ section('API paths match server routes');
 
   let bad = 0;
   for (const [p, files] of [...seen].sort()) {
-    if (!matchers.some((r) => r.re.test(p))) {
+    // A trailing X is an interpolated query string (`…/kpis${qs({…})}`), so try
+    // the path with it stripped as well as verbatim.
+    const candidates = p.endsWith('X') ? [p, p.slice(0, -1)] : [p];
+    if (!candidates.some((c) => matchers.some((r) => r.re.test(c)))) {
       problem(`${p} (${[...files].join(', ')}) matches no server route`);
       bad += 1;
     }

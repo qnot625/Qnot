@@ -4,42 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Overview — Q-NOT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body>
 
   <div id="page-container">
     <div class="top-strip">
-      <h2>Overview & System Operations</h2>
+      <div>
+        <h2 class="mb-0">Overview</h2>
+        <small class="muted">Queue health, demand and system status</small>
+      </div>
+      <div class="top-strip-actions">
+        <label class="sr-only" for="range-select">Reporting period</label>
+        <select class="select sm w-auto" id="range-select">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+      </div>
     </div>
 
-    <!-- KPI Strip -->
-    <div id="kpi-strip" class="kpi-grid">
-      <!-- Loaded dynamically -->
-      <div class="panel muted">Loading KPIs...</div>
-    </div>
+    <!-- Function 33 — KPI strip -->
+    <div id="kpi-strip" class="kpi-grid"></div>
 
     <div class="split-2-1">
-      <!-- Trend Chart Panel -->
-      <div class="panel">
-        <div class="panel-head" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-          <h3>Performance Metrics</h3>
-          <select id="trend-metric-select" class="select" style="width: auto; padding: 6px 12px;">
-            <option value="tickets">Tickets Processed</option>
-            <option value="wait_time">Avg Wait Time (min)</option>
-            <option value="appointments">Appointments Booked</option>
-            <option value="no_shows">No-Show Rate</option>
-          </select>
+      <!-- Function 34 — trend chart. Metric options are built from the API. -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3 class="mb-0">Trend</h3>
+          <label class="sr-only" for="trend-metric-select">Metric</label>
+          <select class="select sm w-auto" id="trend-metric-select"></select>
         </div>
-        <div id="trend-chart-container" style="min-height: 200px;">
-          <div class="muted">Loading trend data...</div>
-        </div>
-      </div>
+        <div id="trend-chart-container"></div>
+      </section>
 
-      <!-- System Health Panel -->
-      <div id="system-health-panel" class="panel">
-        <div class="muted">Loading system health...</div>
-      </div>
+      <!-- Function 38 — system health -->
+      <section class="panel" id="system-health-panel"></section>
+    </div>
+
+    <!-- Function 33 (cont.) — demand breakdown -->
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head"><h3 class="mb-0">Busiest hours</h3></div>
+        <div id="breakdown-hours"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h3 class="mb-0">Top services</h3></div>
+        <div id="breakdown-services"></div>
+      </section>
     </div>
   </div>
 

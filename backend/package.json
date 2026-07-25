@@ -10,7 +10,8 @@
     "dev": "node --watch app.js",
     "seed": "node src/seed.js --force",
     "smoke": "node scripts/smoke.js",
-    "verify": "node scripts/verify-ui.mjs"
+    "verify": "node scripts/verify-ui.mjs",
+    "shapes": "node scripts/dump-shapes.mjs"
   },
   "engines": {
     "node": ">=20"
