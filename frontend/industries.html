@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Q-NOT Industries - Operational Intelligence & Queue Management built for every sector that serves people." />
+    <title>Q-NOT | Built for Every Industry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/index.css" />
+    <style>
+      :root {
+        --purple: #6c3ce9;
+        --purple-dark: #5228cc;
+        --purple-soft: #ede9fd;
+        --brown: #6f4e37;
+        --brown-soft: #f5ede6;
+        --charcoal: #1e1e1e;
+        --canvas: #fafafa;
+        --card: #f5f5f5;
+        --border: #e5e5e5;
+        --muted: #6b7280;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --info: #3b82f6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: var(--canvas);
+        color: var(--charcoal);
+        line-height: 1.5;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .page-shell {
+        min-height: 100vh;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border);
+        transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .topbar.scrolled {
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-bottom-color: rgba(229, 229, 229, 0.9);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .nav-inner,
+      .hero-section,
+      .stats-section,
+      .features-section,
+      .process-section,
+      .testimonials-section,
+      .faq-section,
+      .cta-section,
+      .footer-grid,
+      .footer-bottom,
+      .industry-container {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--charcoal);
+        font-weight: 700;
+      }
+
+      .brand-icon {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        background: var(--purple);
+        color: white;
+      }
+
+      .brand-name {
+        font-size: 1.15rem;
+      }
+
+      .nav-links,
+      .nav-actions,
+      .cta-row,
+      .footer-links,
+      .footer-grid {
+        display: flex;
+      }
+
+      .nav-links {
+        gap: 24px;
+      }
+
+      .nav-links a,
+      .footer-grid a,
+      .footer-links a {
+        color: var(--muted);
+        font-size: 0.92rem;
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--purple);
+        font-weight: 600;
+      }
+
+      .nav-actions {
+        gap: 12px;
+        align-items: center;
+      }
+
+      .primary-button,
+      .secondary-button,
+      .link-button,
+      .leave-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        font-weight: 600;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
+      }
+
+      .primary-button {
+        padding: 12px 18px;
+        background: var(--purple);
+        color: white;
+        border: none;
+        box-shadow: 0 12px 30px rgba(108, 60, 233, 0.24);
+      }
+
+      .primary-button:hover {
+        background: var(--purple-dark);
+        transform: translate3d(0, -2px, 0) scale(1.01);
+        box-shadow: 0 16px 36px rgba(108, 60, 233, 0.32);
+      }
+
+      .secondary-button {
+        padding: 12px 18px;
+        background: white;
+        color: var(--brown);
+        border: 1px solid rgba(111, 78, 55, 0.3);
+      }
+
+      .secondary-button:hover {
+        background: #fdfbf7;
+        border-color: rgba(111, 78, 55, 0.5);
+        transform: translate3d(0, -2px, 0) scale(1.01);
+        box-shadow: 0 8px 20px rgba(111, 78, 55, 0.12);
+      }
+
+      .secondary-button.reverse {
+        color: white;
+        border-color: rgba(255, 255, 255, 0.35);
+        background: transparent;
+      }
+
+      .secondary-button.reverse:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.6);
+      }
+
+      .link-button {
+        padding: 10px 14px;
+        color: var(--muted);
+      }
+
+      .link-button:hover {
+        color: var(--charcoal);
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .menu-toggle span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        margin: 4px auto;
+        background: var(--charcoal);
+      }
+
+      .mobile-menu {
+        display: none;
+        padding: 0 16px 18px;
+        gap: 10px;
+        flex-direction: column;
+      }
+
+      .mobile-menu.open {
+        display: flex;
+      }
+
+      /* Hero Section */
+      .hero-section {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 48px;
+        padding: 72px 0 88px;
+      }
+
+      .hero-copy h1 {
+        margin: 18px 0 16px;
+        font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+      }
+
+      .hero-copy h1 span {
+        background: linear-gradient(135deg, var(--purple), #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-copy p,
+      .section-heading p,
+      .feature-card p,
+      .process-card p,
+      .site-footer p {
+        color: var(--muted);
+      }
+
+      .pill-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: var(--purple-soft);
+        color: var(--purple);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .cta-row {
+        gap: 14px;
+        margin-top: 24px;
+        flex-wrap: wrap;
+      }
+
+      /* Cards & Grids */
+      .hero-card,
+      .feature-card,
+      .testimonial-card,
+      .process-card,
+      .stat-card,
+      .challenge-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+      }
+
+      .hero-card {
+        position: relative;
+        padding: 28px;
+        box-shadow: 0 20px 60px rgba(108, 60, 233, 0.08);
+      }
+
+      .stats-section {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        padding: 28px 0 54px;
+      }
+
+      .stat-card {
+        text-align: center;
+        padding: 22px 12px;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .stat-card:hover {
+        transform: translate3d(0, -4px, 0);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+        border-color: rgba(108, 60, 233, 0.25);
+      }
+
+      .stat-card strong {
+        display: block;
+        font-size: clamp(1.6rem, 4vw, 2.5rem);
+        color: var(--charcoal);
+      }
+
+      .stat-card span {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .features-section,
+      .process-section,
+      .faq-section,
+      .cta-section,
+      .industry-page-section {
+        padding: 84px 0;
+      }
+
+      .section-heading {
+        text-align: center;
+        margin-bottom: 36px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin: 18px 0 8px;
+        color: var(--charcoal);
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .feature-card {
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+      }
+
+      .feature-card:hover {
+        transform: translate3d(0, -6px, 0);
+        box-shadow: 0 20px 40px rgba(108, 60, 233, 0.12);
+        border-color: rgba(108, 60, 233, 0.28);
+      }
+
+      .feature-card-header {
+        margin-bottom: 12px;
+      }
+
+      .feature-icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        margin-bottom: 14px;
+        font-size: 1.3rem;
+      }
+
+      .feature-icon.purple { background: var(--purple-soft); color: var(--purple); }
+      .feature-icon.brown { background: var(--brown-soft); color: var(--brown); }
+      .feature-icon.green { background: #d1fae5; color: var(--success); }
+      .feature-icon.amber { background: #fef3c7; color: #d97706; }
+      .feature-icon.blue { background: #dbeafe; color: var(--info); }
+      .feature-icon.pink { background: #fce7f3; color: #db2777; }
+
+      .feature-card h3 {
+        margin: 0 0 8px;
+        font-size: 1.2rem;
+        color: var(--charcoal);
+      }
+
+      .industry-badge-tag {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        background: var(--canvas);
+        color: var(--purple);
+        border: 1px solid var(--border);
+      }
+
+      .challenge-block {
+        background: #fafafa;
+        border-left: 3px solid var(--purple);
+        padding: 10px 12px;
+        border-radius: 8px;
+        margin: 12px 0;
+        font-size: 0.84rem;
+      }
+
+      .challenge-block strong {
+        display: block;
+        color: var(--charcoal);
+        margin-bottom: 2px;
+      }
+
+      .solution-block {
+        background: #f0fdf4;
+        border-left: 3px solid var(--success);
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 0.84rem;
+      }
+
+      .solution-block strong {
+        display: block;
+        color: #065f46;
+        margin-bottom: 2px;
+      }
+
+      /* Industry Section Visual Grid */
+      .industry-banner-grid {
+        background: var(--purple);
+        padding: 84px 0;
+      }
+
+      .section-heading.light h2,
+      .section-heading.light p,
+      .industry-item span {
+        color: white;
+      }
+
+      .industry-grid {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .industry-item {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+        min-height: 140px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 2.1rem;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .industry-item:hover {
+        transform: translate3d(0, -4px, 0);
+        background: rgba(255, 255, 255, 0.18);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      /* CTA Box */
+      .cta-box {
+        padding: 46px;
+        text-align: center;
+        border-radius: 28px;
+        background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+        color: white;
+      }
+
+      .cta-box h2 {
+        margin: 18px 0 10px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: white;
+      }
+
+      .cta-box p {
+        max-width: 680px;
+        margin: 0 auto;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .cta-icon {
+        width: 64px;
+        height: 64px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.2);
+        font-size: 2rem;
+      }
+
+      .center {
+        justify-content: center;
+      }
+
+      .site-footer {
+        width: 100%;
+        background: var(--charcoal);
+        color: white;
+        padding: 60px 0 24px;
+        border-radius: 28px 28px 0 0;
+      }
+
+      .footer-grid {
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+
+      .footer-grid > div {
+        flex: 1 1 180px;
+      }
+
+      .footer-grid h4 {
+        margin-top: 0;
+        margin-bottom: 14px;
+        color: white;
+      }
+
+      .footer-grid a,
+      .footer-bottom span,
+      .footer-links a {
+        display: block;
+        margin-bottom: 8px;
+        color: rgba(255, 255, 255, 0.58);
+      }
+
+      .footer-grid a:hover,
+      .footer-links a:hover {
+        color: white;
+      }
+
+      .footer-bottom {
+        margin: 28px auto 0;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links {
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      /* Motion & Animation Helpers */
+      .hero-fade-item {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0);
+        animation: heroItemFadeIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: calc(var(--item-index, 0) * 110ms + 100ms);
+      }
+
+      .hero-fade-card {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) scale(0.97);
+        animation: heroCardFadeIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 350ms;
+      }
+
+      @keyframes heroItemFadeIn {
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+
+      @keyframes heroCardFadeIn {
+        to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0);
+        transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+
+      .reveal.is-revealed {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      @media (max-width: 900px) {
+        .hero-section {
+          grid-template-columns: 1fr;
+        }
+        .feature-grid,
+        .industry-grid,
+        .stats-section {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .nav-links,
+        .desktop-only {
+          display: none;
+        }
+        .menu-toggle {
+          display: inline-block;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .feature-grid,
+        .industry-grid,
+        .stats-section {
+          grid-template-columns: 1fr;
+        }
+        .cta-box {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- 1. NAVIGATION BAR -->
+      <nav class="topbar">
+        <div class="nav-inner">
+          <a class="brand" href="index.html">
+            <span class="brand-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </span>
+            <span class="brand-name">Q-NOT</span>
+          </a>
+
+          <div class="nav-links">
+            <a href="index.html#features">Features</a>
+            <a href="industries.html" class="active">Industries</a>
+            <a href="index.html#pricing">Pricing</a>
+            <a href="about.html">About</a>
+            <a href="dashboard.html">Dashboard</a>
+          </div>
+
+          <div class="nav-actions desktop-only">
+            <a class="link-button" href="login.html">Sign In</a>
+            <a class="primary-button" href="signup.html">Get Started</a>
+          </div>
+
+          <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" id="menuToggleBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenuNav">
+          <a href="index.html#features">Features</a>
+          <a href="industries.html">Industries</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="about.html">About</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a class="link-button" href="login.html">Sign In</a>
+          <a class="primary-button" href="signup.html">Get Started</a>
+        </div>
+      </nav>
+
+      <main>
+        <!-- 1. HERO SECTION -->
+        <section class="hero-section">
+          <div class="hero-copy">
+            <div class="pill-badge hero-fade-item" style="--item-index: 0;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span>Industry Operations Platform</span>
+            </div>
+            <h1 class="hero-fade-item" style="--item-index: 1;">Built for Every Organization<br /><span>That Serves People.</span></h1>
+            <p class="hero-fade-item" style="--item-index: 2;">
+              Q-NOT helps organizations streamline appointments, virtual queues, visitors, guests, and operational workflows regardless of industry — eliminating waiting lines and delivering real-time operational clarity.
+            </p>
+            <div class="cta-row hero-fade-item" style="--item-index: 3;">
+              <a class="primary-button" href="#industries-grid">Explore Sectors</a>
+              <a class="secondary-button" href="signup.html">Contact Sales</a>
+            </div>
+          </div>
+
+          <!-- Hero Card Visual Showcase -->
+          <div class="hero-card hero-fade-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+              <div>
+                <small class="muted" style="display: block; font-size: 0.78rem;">Multi-Industry Visibility</small>
+                <strong style="font-size: 1.35rem; color: var(--charcoal);">Active Sector Operations</strong>
+              </div>
+              <span class="pill-badge" style="background: var(--purple-soft); color: var(--purple);">Live Routing</span>
+            </div>
+
+            <div style="display: grid; gap: 10px; margin-bottom: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; background: var(--canvas); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span style="width: 32px; height: 32px; border-radius: 8px; background: #ede9fe; color: var(--purple); display: grid; place-items: center; font-size: 0.9rem;">🏥</span>
+                  <div>
+                    <strong style="font-size: 0.88rem; display: block; color: var(--charcoal);">City General Hospital</strong>
+                    <small class="muted" style="font-size: 0.75rem;">ER Triage & Specialist Booking</small>
+                  </div>
+                </div>
+                <span class="pill-badge" style="background: #d1fae5; color: #059669; font-size: 0.72rem; padding: 4px 8px;">60% Wait Cut</span>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; background: var(--canvas); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span style="width: 32px; height: 32px; border-radius: 8px; background: #dbeafe; color: var(--info); display: grid; place-items: center; font-size: 0.9rem;">🏦</span>
+                  <div>
+                    <strong style="font-size: 0.88rem; display: block; color: var(--charcoal);">First National Bank</strong>
+                    <small class="muted" style="font-size: 0.75rem;">Teller Queue & VIP Advisory</small>
+                  </div>
+                </div>
+                <span class="pill-badge" style="background: #dbeafe; color: #1e40af; font-size: 0.72rem; padding: 4px 8px;">94% CSAT</span>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; background: var(--canvas); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span style="width: 32px; height: 32px; border-radius: 8px; background: #fef3c7; color: #d97706; display: grid; place-items: center; font-size: 0.9rem;">🏛️</span>
+                  <div>
+                    <strong style="font-size: 0.88rem; display: block; color: var(--charcoal);">Consular & Civil Desk</strong>
+                    <small class="muted" style="font-size: 0.75rem;">Passport & Permit Visits</small>
+                  </div>
+                </div>
+                <span class="pill-badge" style="background: #fef3c7; color: #b45309; font-size: 0.72rem; padding: 4px 8px;">Zero Lobbies</span>
+              </div>
+            </div>
+
+            <div style="background: var(--purple-soft); padding: 12px 14px; border-radius: 12px; font-size: 0.8rem; color: var(--purple); font-weight: 600; text-align: center;">
+              ⚡ Configured for 10+ major industries with custom workflow adapters
+            </div>
+          </div>
+        </section>
+
+        <!-- STATS BAR -->
+        <section class="stats-section">
+          <div class="stat-card"><strong>10+</strong><span>Sectors Served</span></div>
+          <div class="stat-card"><strong>18K+</strong><span>Active Locations</span></div>
+          <div class="stat-card"><strong>2.4M+</strong><span>Visitors Processed</span></div>
+          <div class="stat-card"><strong>99.9%</strong><span>Guaranteed SLA</span></div>
+        </section>
+
+        <!-- 2. INDUSTRIES OVERVIEW -->
+        <section class="industry-page-section">
+          <div class="industry-container">
+            <div class="section-heading">
+              <div class="pill-badge">Industry Agnostic Engine</div>
+              <h2>Different Operational Needs. One Unified Solution.</h2>
+              <p>While every sector has unique workflows, every physical organization faces the exact same customer challenges: long waiting lines, manual check-ins, scheduling friction, and lack of real-time operational visibility.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. INDUSTRIES GRID -->
+        <section id="industries-grid" class="industry-page-section" style="padding-top: 0;">
+          <div class="industry-container">
+            <div class="section-heading">
+              <div class="pill-badge">Sector Solutions</div>
+              <h2>Tailored Solutions Across Industries</h2>
+              <p>Discover how Q-NOT solves physical operational bottlenecks across every sector.</p>
+            </div>
+
+            <div class="feature-grid">
+              <!-- Card 1: Hospitals & Clinics -->
+              <article class="feature-card">
+                <div>
+                  <div class="feature-card-header">
+                    <div class="feature-icon purple">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 9h6M12 6v6"></path></svg>
+                    </div>
+                    <span class="industry-badge-tag">Healthcare & Medical</span>
+                    <h3>Hospitals & Clinics</h3>
+                  </div>
+
+                  <div class="challenge-block">
+                    <strong>Challenge:</strong> Overcrowded emergency rooms, unorganized walk-ins, and high patient anxiety during long waiting room stays.
+                  </div>
+
+                  <div class="solution-block">
+                    <strong>Q-NOT Solution:</strong> Virtual ER triage queues, specialist appointment slots, and arrival SMS alerts so patients wait comfortably away from crowded rooms.
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2: Diagnostic Centres & Labs -->
+              <article class="feature-card">
+                <div>
+                  <div class="feature-card-header">
+                    <div class="feature-icon green">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    </div>
+                    <span class="industry-badge-tag">Diagnostics & Pathology</span>
+                    <h3>Diagnostic Centres & Labs</h3>
+                  </div>
+
+                  <div class="challenge-block">
+                    <strong>Challenge:</strong> Morning rush hour surges for blood sample collection and imaging scans creating long physical queues.
+                  </div>
+
+                  <div class="solution-block">
+                    <strong>Q-NOT Solution:</strong> Time-slotted lab appointments, fast-track QR token generation, and automated test result notifications.
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3: Universities & Schools -->
+              <article class="feature-card">
+                <div>
+                  <div class="feature-card-header">
+                    <div class="feature-icon blue">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                    </div>
+                    <span class="industry-badge-tag">Higher Education</span>
+                    <h3>Universities & Academic Desks</h3>
+                  </div>
+
+                  <div class="challenge-block">
+                    <strong>Challenge:</strong> Massive student crowds at bursar, registrar, financial aid, and admissions desks during semester registration.
+                  </div>
+
+                  <div class="solution-block">
+                    <strong>Q-NOT Solution:</strong> Mobile virtual queue joining, advisor appointment booking, and automated campus building arrival alerts.
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 4: Government Agencies -->
+              <article class="feature-card">
+                <div>
+                  <div class="feature-card-header">
+                    <div class="feature-icon brown">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22h20M4 11v8M9 11v8M15 11v8M20 11v8M12 2L2 8h20L12 2z"></path></svg>
+                    </div>
+                    <span class="industry-badge-tag">Public Sector & Government</span>
+                    <h3>Government Agencies & Desks</h3>
+                  </div>
+
+                  <div class="challenge-block">
+                    <strong>Challenge:</strong> Notorious multi-hour waiting lines for passport renewals, driver licensing, and civil document issuing.
+                  </div>
+
+                  <div class="solution-block">
+                    <strong>Q-NOT Solution:</strong> Pre-scheduled citizen appointments, multi-service counter ticket routing, and live public waiting monitors.
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 5: Banks & Financial Institutions -->
+              <article class="feature-card">
+                <div>
+                  <div class="feature-card-header">
+                    <div class="feature-icon amber">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="21" x2="21" y2="21"></line><line x1="3" y1="10" x2="21" y2="10"></line><polyline points="12 3 3 10 21 10"></polyline><line x1="6" y1="10" x2="6" y2="21"></line><line x1="10" y1="10" x2="10" y2="21"></line><line x1="14" y1="10" x2="14" y2="21"></line><line x1="18" y1="10" x2="18" y2="21"></line></svg>
+                    </div>
+                    <span class="industry-badge-tag">Financial Services</span>
+                    <h3>Banks & Credit Unions</h3>
+                  </div>
+
+                  <div class="challenge-block">
+                    <strong>Challenge:</strong> Unpredictable teller lines, long wait times for wealth advisors, and inconsistent branch service SLAs.
+                  </div>
+
+                  <div class="solution-block">
+                    <strong>Q-NOT Solution:</strong> Virtual teller queues, priority VIP routing, pre-booked financial consultation slots, and branch manager analytics.
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 6: Retail Businesses -->
+              <article class="feature-card">
+                <div>
+                  <div class="feature-card-header">
+                    <div class="feature-icon pink">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    </div>
+                    <span class="industry-badge-tag">Retail & Showrooms</span>
+                    <h3>Retail Stores & Service Counters</h3>
+                  </div>
+
+                  <div class="challenge-block">
+                    <strong>Challenge:</strong> Long lines at customer support, returns desks, repair centers, and personal shopping consultations.
+                  </div>
+
+                  <div class="solution-block">
+                    <strong>Q-NOT Solution:</strong> SMS virtual queue joining, personal styling appointments, and real-time customer alert when staff is ready.
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 7: Hotels & Hospitality -->
+              <article class="feature-card">
+                <div>
+                  <div class="feature-card-header">
+                    <div class="feature-icon purple">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2v20M18 8A6 6 0 0 0 6 8v14M6 2v6"></path></svg>
+                    </div>
+                    <span class="industry-badge-tag">Hospitality & Resorts</span>
+                    <h3>Hotels & Restaurants</h3>
+                  </div>
+
+                  <div class="challenge-block">
+                    <strong>Challenge:</strong> Afternoon check-in lobby congestion, long restaurant table wait times, and concierge service backlogs.
+                  </div>
+
+                  <div class="solution-block">
+                    <strong>Q-NOT Solution:</strong> Mobile front-desk check-in queues, virtual dining waitlists with live position tracking, and spa bookings.
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 8: Corporate Offices -->
+              <article class="feature-card">
+                <div>
+                  <div class="feature-card-header">
+                    <div class="feature-icon green">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="6" x2="15" y2="6"></line><line x1="9" y1="10" x2="15" y2="10"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>
+                    </div>
+                    <span class="industry-badge-tag">Corporate & Enterprise</span>
+                    <h3>Corporate Offices & HQ Desks</h3>
+                  </div>
+
+                  <div class="challenge-block">
+                    <strong>Challenge:</strong> Manual visitor logbooks, security lobby gate bottlenecks, and unverified guest access in corporate buildings.
+                  </div>
+
+                  <div class="solution-block">
+                    <strong>Q-NOT Solution:</strong> Pre-registered visitor passes with instant QR scanning, host arrival SMS notifications, and security logs.
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 9: Event Organizers -->
+              <article class="feature-card">
+                <div>
+                  <div class="feature-card-header">
+                    <div class="feature-icon blue">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"></path><line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 2"></line></svg>
+                    </div>
+                    <span class="industry-badge-tag">Events & Entertainment</span>
+                    <h3>Event Venues & Conferences</h3>
+                  </div>
+
+                  <div class="challenge-block">
+                    <strong>Challenge:</strong> Gate entrance congestion during major summits, slow paper badge verification, and lack of real-time guest counts.
+                  </div>
+
+                  <div class="solution-block">
+                    <strong>Q-NOT Solution:</strong> Digital QR ticketing, sub-second scanner gate check-in, capacity threshold alerts, and session registration.
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. COMMON CHALLENGES SHARED ACROSS SECTORS -->
+        <section class="industry-page-section" style="background: #f4f2fd; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+          <div class="industry-container">
+            <div class="section-heading">
+              <div class="pill-badge">Shared Pain Points</div>
+              <h2>Universal Operational Challenges Solved</h2>
+              <p>Regardless of your industry, physical customer operations suffer from the same fundamental issues.</p>
+            </div>
+
+            <div class="feature-grid">
+              <article class="feature-card">
+                <h3>1. Unpredictable Arrival Surges</h3>
+                <p>Peak hour visitor spikes overwhelm physical lobbies and staff counters. Q-NOT smooths out arrivals using time-slotted bookings and virtual queue caps.</p>
+              </article>
+
+              <article class="feature-card">
+                <h3>2. High No-Show Rates</h3>
+                <p>Unconfirmed appointments lead to idle staff and lost revenue. Automated multi-channel SMS & email reminders reduce no-shows by up to 45%.</p>
+              </article>
+
+              <article class="feature-card">
+                <h3>3. Zero Operational Visibility</h3>
+                <p>Managers often don't know average wait times or staff throughput until complaints arrive. Q-NOT provides real-time live performance dashboards.</p>
+              </article>
+
+              <article class="feature-card">
+                <h3>4. Frustrated Front-Line Staff</h3>
+                <p>Staff face angry customers who have been waiting in line for hours. Q-NOT's automated queue calling restores order and calm to reception areas.</p>
+              </article>
+
+              <article class="feature-card">
+                <h3>5. Manual Visitor Logbooks</h3>
+                <p>Paper sign-in sheets compromise visitor privacy and slow down lobby check-ins. Q-NOT's digital QR desk check-in takes less than 2 seconds.</p>
+              </article>
+
+              <article class="feature-card">
+                <h3>6. Multi-Branch Disconnection</h3>
+                <p>Managing operations across 20+ branch locations is difficult without unified metrics. Q-NOT connects all branches under one global workspace admin.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. HOW Q-NOT ADAPTS -->
+        <section class="industry-page-section">
+          <div class="industry-container">
+            <div class="section-heading">
+              <div class="pill-badge">Modular Architecture</div>
+              <h2>How the Platform Adapts to Your Organization</h2>
+              <p>Q-NOT is modular. Activate only the operational modules your organization needs today, and scale seamlessly tomorrow.</p>
+            </div>
+
+            <div class="feature-grid">
+              <article class="feature-card">
+                <div class="feature-icon purple">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </div>
+                <h3>Appointment Booking</h3>
+                <p>Configure custom service duration, staff availability, room buffer times, and automated reminder sequences.</p>
+              </article>
+
+              <article class="feature-card">
+                <div class="feature-icon green">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <h3>Virtual Queue Engine</h3>
+                <p>Enable QR code queue joining, SMS position updates, physical waiting room screens, and 1-click staff calling.</p>
+              </article>
+
+              <article class="feature-card">
+                <div class="feature-icon amber">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                </div>
+                <h3>Visitor & Desk Management</h3>
+                <p>Digital visitor check-in, host notification alerts, security badge generation, and audit log history.</p>
+              </article>
+
+              <article class="feature-card">
+                <div class="feature-icon blue">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"></path></svg>
+                </div>
+                <h3>Event & Ticketing Pass</h3>
+                <p>Create event landing pages, issue digital QR tickets, set attendance caps, and scan guests at entry gates.</p>
+              </article>
+
+              <article class="feature-card">
+                <div class="feature-icon pink">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                </div>
+                <h3>Analytics & Intelligence</h3>
+                <p>Track wait times, service durations, peak hours, staff utilization, and customer satisfaction metrics.</p>
+              </article>
+
+              <article class="feature-card">
+                <div class="feature-icon brown">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </div>
+                <h3>Multi-Branch & Roles</h3>
+                <p>Manage multiple branch locations, assign branch managers, receptionists, service staff, and security roles.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. VISUAL SECTOR GRID BANNER -->
+        <section class="industry-banner-grid">
+          <div class="section-heading light">
+            <h2>Built for Scale Across Every Sector</h2>
+            <p>From local branches to national networks — Q-NOT provides a consistent operational experience.</p>
+          </div>
+          <div class="industry-grid">
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 9h6M12 6v6"></path></svg><span>Hospitals</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="21" x2="21" y2="21"></line><line x1="3" y1="10" x2="21" y2="10"></line><polyline points="12 3 3 10 21 10"></polyline><line x1="6" y1="10" x2="6" y2="21"></line><line x1="10" y1="10" x2="10" y2="21"></line><line x1="14" y1="10" x2="14" y2="21"></line><line x1="18" y1="10" x2="18" y2="21"></line></svg><span>Banks</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22h20M4 11v8M9 11v8M15 11v8M20 11v8M12 2L2 8h20L12 2z"></path></svg><span>Government</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg><span>Universities</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2v20M18 8A6 6 0 0 0 6 8v14M6 2v6"></path></svg><span>Restaurants</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg><span>Salons</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"></path></svg><span>Events</span></div>
+            <div class="industry-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Retail</span></div>
+          </div>
+        </section>
+
+        <!-- 7. FINAL CTA SECTION -->
+        <section class="cta-section">
+          <div class="cta-box">
+            <div class="cta-icon">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            </div>
+            <h2>Ready to Modernize Your Operations?</h2>
+            <p>Whether you're managing appointments, visitors, queues, or events, Q-NOT helps your organization deliver better operational experiences.</p>
+            <div class="cta-row center">
+              <a class="primary-button light" href="signup.html">Get Started Free</a>
+              <a class="secondary-button reverse" href="dashboard.html">Book a Demo</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- SITE FOOTER -->
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div>
+            <a class="brand footer-brand" href="index.html">
+              <span class="brand-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </span>
+              <span class="brand-name">Q-NOT</span>
+            </a>
+            <p>Smart queue management, appointment booking, and event management platform.</p>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <a href="index.html#features">Features</a>
+            <a href="industries.html">Industries</a>
+            <a href="index.html#pricing">Pricing</a>
+            <a href="#">Security</a>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <a href="about.html">About Us</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Press</a>
+          </div>
+          <div>
+            <h4>Support</h4>
+            <a href="#">Help Center</a>
+            <a href="#">API Docs</a>
+            <a href="#">Status</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Q-NOT. All rights reserved.</span>
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Client Interactive Behavior & Q-Guide Assistant Initialization -->
+    <script type="module">
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('menuToggleBtn');
+      const mobileNav = document.getElementById('mobileMenuNav');
+
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = mobileNav.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      // Sticky topbar shadow on scroll
+      const topbar = document.querySelector('.topbar');
+      if (topbar) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 20) {
+            topbar.classList.add('scrolled');
+          } else {
+            topbar.classList.remove('scrolled');
+          }
+        }, { passive: true });
+      }
+
+      // Intersection Observer for scroll animations
+      const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -30px 0px' };
+      const revealElements = document.querySelectorAll('.feature-card, .stat-card, .section-heading, .industry-item');
+
+      revealElements.forEach(el => el.classList.add('reveal'));
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        revealElements.forEach(el => observer.observe(el));
+      } else {
+        revealElements.forEach(el => el.classList.add('is-revealed'));
+      }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
