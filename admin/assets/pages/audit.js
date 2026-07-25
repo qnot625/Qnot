@@ -31,14 +31,16 @@ async function loadAuditLog(actionFilter = '') {
   try {
     const url = actionFilter && actionFilter !== 'all' ? `/api/audit?action=${encodeURIComponent(actionFilter)}` : '/api/audit';
     const res = await api.get(url);
-    auditEntries = res.entries || res.auditLog || [];
+    // The endpoint returns the page under `rows`; there is no `entries`.
+    auditEntries = res.rows || [];
 
     renderTable({
       container,
       columns: [
-        { label: 'Timestamp', render: (a) => fmtDateTime(a.timestamp || a.createdAt) },
+        { label: 'Timestamp', render: (a) => fmtDateTime(a.createdAt) },
         { label: 'Action', render: (a) => `<code style="font-weight: 700; color: var(--purple);">${escapeHtml(a.action)}</code>` },
-        { label: 'Actor', render: (a) => `<strong>${escapeHtml(a.actorEmail || a.actorId)}</strong>${a.impersonatorId ? `<br><small class="warning-ink">(via impersonator ${escapeHtml(a.impersonatorEmail || a.impersonatorId)})</small>` : ''}` },
+        // The API supplies actorName and impersonatorName; there are no email fields here.
+        { label: 'Actor', render: (a) => `<strong>${escapeHtml(a.actorName || 'system')}</strong>${a.actorRole ? `<div class="fine-print">${escapeHtml(a.actorRole)}</div>` : ''}${a.impersonatorName ? `<div class="fine-print warning-ink">via ${escapeHtml(a.impersonatorName)}</div>` : ''}` },
         { label: 'Target', render: (a) => `${escapeHtml(a.targetType || '')} ${escapeHtml(a.targetId || '')}` },
         {
           label: 'Details',

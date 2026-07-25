@@ -28,7 +28,8 @@ async function loadOrgs() {
 
   try {
     const res = await api.get('/api/organizations');
-    orgs = res.organizations || [];
+    // The endpoint returns the page under `rows`; there is no `organizations`.
+    orgs = res.rows || [];
 
     const summaryHost = document.getElementById('orgs-summary-strip');
     if (summaryHost && res.summary) {

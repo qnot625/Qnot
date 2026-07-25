@@ -39,42 +39,56 @@ written, which is how the defects in §9 got in.
 ### Remaining work
 
 **Step 1 — audit each page controller against the real response shape.**
-This is the highest-value remaining task. `queue.js` was reading `board`,
-`in_service` and `ticket.number` — none of which the API returns — so the board
-rendered empty. It is now fixed, but the same class of defect is likely in the
-pages not yet checked. `verify-ui.mjs` catches wrong *paths*, **not** wrong
-*field names*, so this part needs a human reading each module beside the route
-that feeds it.
+This is the highest-value remaining task. `verify-ui.mjs` catches wrong *paths*
+but **not** wrong *field names*, so this needs a human reading each module beside
+the route that feeds it. Run `npm run shapes` first — it prints the real response
+shape of every endpoint, which is the reference to compare against.
 
-Checked and correct: `queue.js`, `login.js`, `accept-invite.js`, `session.js`,
-`shell.js`, `table.js`.
+**Done — rewritten and verified against the API:**
+`session.js`, `shell.js`, `table.js`, `login.js`, `accept-invite.js`,
+`queue.js`, `index.js`, `events.js`, `permissions.js`, `users.js`.
 
-Still to audit — open the page module next to its route file and compare fields:
-- [ ] `index.js` → `analytics.routes.js` (`kpis` array, `series`, health `checks`)
-- [ ] `users.js` → `users.routes.js` (`rows`, `facets`, `pendingCount`)
-- [ ] `appointments.js` → `appointments.routes.js` (`rows`, `counts`, `plan`)
-- [ ] `branches.js` → `orgs.routes.js` (`rows`, `hours` per-day object, `queueRules`)
-- [ ] `billing.js` → `orgs.routes.js` (`subscription`, `invoices`, `plans`)
-- [ ] `events.js` → `events.routes.js` (`verify` returns `verdict`, not a 404)
-- [ ] `notifications.js` → `notifications.routes.js` (`transportConfigured`, `summary`)
-- [ ] `reports.js` → `analytics.routes.js` (`summary`, `byBranch`, `byDay`)
-- [ ] `audit.js` → `analytics.routes.js` (`rows`, `facets.actions`)
+**Partly fixed — collection key corrected so data renders, remaining fields not
+yet audited:**
+- [ ] `audit.js` — was reading `res.entries`; now `res.rows`. Timestamp and actor
+      fields fixed too. Still to check: the "View Diff" button and `meta` rendering.
+- [ ] `organizations.js` — was reading `res.organizations`; now `res.rows`. Still
+      to check: the summary strip markup and the suspend/activate flows.
+
+**Not yet audited — read these next:**
+- [ ] `notifications.js` → `notifications.routes.js` (`rows`, `summary`,
+      `transportConfigured`; template create/preview and the audience picker are missing)
+- [ ] `branches.js` → `orgs.routes.js` (`rows`, `hours` as a per-day object,
+      `queueRules`; the holiday calendar is missing entirely)
+- [ ] `billing.js` → `orgs.routes.js` (`subscription`, `invoices`, `plans`, `totals`)
+- [ ] `appointments.js` → `appointments.routes.js` (`rows` is read correctly
+      already; check `counts`, and the bulk-reschedule `plan` / `dryRun` handling)
+- [ ] `reports.js` → `analytics.routes.js` (`summary`, `byBranch`, `byDay`, `repeatOffenders`)
 - [ ] `qguide.js` → `qguide.routes.js` (`series`, `totals`, `today`, `guardrails`)
-- [ ] `permissions.js` → `users.routes.js` (`matrix`, `capabilities[].group`)
-- [ ] `organizations.js` → `orgs.routes.js` (`rows`, `summary`, `facets`)
+
+### The bug pattern to look for
+Every defect so far has been one of four shapes. Check each module for all four:
+1. **Wrong collection key** — `res.events` / `res.users` / `res.entries` /
+   `res.organizations` instead of `res.rows`. Symptom: page renders its empty state.
+2. **Wrong field name** — `eventDate` vs `startsAt`, `title` vs `name`, `number`
+   vs `code`, `delta` vs `deltaPct`, `reason` vs `verdict`, `uptimeSec` vs
+   `runtime.uptimeSeconds`. Symptom: em dashes, blanks, or "[object Object]".
+3. **Objects used as strings** — `roles` and `capabilities` are `{key,label}`
+   arrays. Symptom: "[object Object]" in headers.
+4. **Missing required field on write** — invites need `name`; events need
+   `branchId` + `startsAt`; walk-in tickets need `branchId` + `serviceId`.
+   Symptom: a 400 the moment you submit.
 
 **Step 2 — function coverage gaps.** These endpoints exist and are tested, but
 no UI calls them yet, so the function is only half-delivered:
-- [ ] fn 20 — holiday calendar: `PUT /api/branches/:id/holidays` (hours are wired, holidays are not)
-- [ ] fn 29 — event create/edit/cancel, guest register, undo check-in
-      (`POST /api/events`, `PATCH /api/events/:id`, `POST /api/events/:id/cancel`,
-      `POST /api/events/:id/guests`, `POST /api/events/guests/:id/undo-check-in`)
-- [ ] fn 30 — template create/delete/preview (`POST`/`DELETE /api/notifications/templates`, `/preview`)
-- [ ] fn 31 — audience picker with live sizes (`GET /api/notifications/audiences`)
+- [x] ~~fn 29 — event create/edit/cancel, guest register, undo check-in~~ **done**
+- [x] ~~fn 33 — `GET /api/analytics/breakdown`~~ **done** (busiest hours + top services)
 - [ ] fn 12 — a change-password screen (`POST /api/auth/change-password`). Without
       it, a user who has been force-reset can sign in but never clear
-      `mustResetPassword`. **This is a dead end for that user — fix it early.**
-- [ ] fn 33 — `GET /api/analytics/breakdown` (byService / byHour / busiestHour) unused
+      `mustResetPassword`. **This is a dead end for that user — fix it first.**
+- [ ] fn 20 — holiday calendar: `PUT /api/branches/:id/holidays` (hours are wired, holidays are not)
+- [ ] fn 30 — template create/delete/preview (`POST`/`DELETE /api/notifications/templates`, `/preview`)
+- [ ] fn 31 — audience picker with live sizes (`GET /api/notifications/audiences`)
 - [ ] fn 39 — `GET /api/qguide/usage/by-org` superadmin cost view unused
 - [ ] fn 17 — org create/edit (`POST /api/organizations`, `PATCH /api/organizations/:id`)
 - [ ] fn 26 — mark attendance (`PATCH /api/appointments/:id/status`) for no-show/completed

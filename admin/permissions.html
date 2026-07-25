@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Permissions Matrix — Q-NOT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body>
@@ -11,17 +14,22 @@
   <div id="page-container">
     <div class="top-strip">
       <div>
-        <h2>Role & Capability Matrix</h2>
-        <p class="muted">Capabilities gate endpoints dynamically. Changes take effect immediately across active sessions.</p>
+        <h2 class="mb-0">Roles &amp; permissions</h2>
+        <small class="muted">
+          Every API endpoint is gated on a capability below. Changes apply immediately
+          and force affected users to sign in again.
+        </small>
       </div>
       <div class="top-strip-actions">
-        <button id="reset-matrix-btn" class="btn secondary">Reset to Defaults</button>
-        <button id="save-matrix-btn" class="btn primary">Save Matrix Changes</button>
+        <button type="button" id="reset-matrix-btn" class="btn secondary">Reset to defaults</button>
+        <button type="button" id="save-matrix-btn" class="btn primary" disabled>Save changes</button>
       </div>
     </div>
 
-    <div id="matrix-container" class="panel">
-      <div class="muted">Loading permission matrix...</div>
+    <div id="matrix-note"></div>
+
+    <div class="panel flush">
+      <div id="matrix-container"></div>
     </div>
   </div>
 

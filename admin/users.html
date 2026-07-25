@@ -3,39 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Users & Access — Q-NOT Admin</title>
+  <title>Users &amp; Access — Q-NOT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body>
 
   <div id="page-container">
     <div class="top-strip">
-      <h2>Users & Access Management</h2>
+      <div>
+        <h2 class="mb-0">Users &amp; access</h2>
+        <small class="muted">Members, invitations, roles and role requests</small>
+      </div>
       <div class="top-strip-actions">
-        <button id="invite-user-btn" class="btn primary">+ Invite User</button>
+        <button type="button" id="invite-user-btn" class="btn primary">Invite member</button>
       </div>
     </div>
 
-    <div class="tab-bar">
-      <button class="tab-btn active" data-tab="users">Active Users</button>
-      <button class="tab-btn" data-tab="invites">Invitations</button>
-      <button class="tab-btn" data-tab="requests">Role Requests <span id="pending-requests-badge" class="nav-count" hidden>0</span></button>
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="users" role="tab" aria-selected="true">Members</button>
+      <button type="button" class="tab-btn" data-tab="invites" role="tab" aria-selected="false">
+        Invitations <span id="pending-invites-badge" class="nav-count" hidden>0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="requests" role="tab" aria-selected="false">
+        Role requests <span id="pending-requests-badge" class="nav-count" hidden>0</span>
+      </button>
     </div>
 
-    <div class="toolbar between">
-      <input type="text" id="user-search" class="input" placeholder="Search by name or email..." style="max-width: 300px;">
-      <select id="role-filter" class="select" style="max-width: 180px;">
-        <option value="all">All Roles</option>
-        <option value="receptionist">Receptionist</option>
-        <option value="branch_manager">Branch Manager</option>
-        <option value="org_admin">Org Admin</option>
-        <option value="superadmin">Superadmin</option>
+    <!-- Filters apply server-side; only shown on the Members tab. -->
+    <div class="toolbar" id="user-filters">
+      <label class="sr-only" for="user-search">Search members</label>
+      <input type="search" id="user-search" class="search-box sm" placeholder="Search name, email or role…">
+      <label class="sr-only" for="role-filter">Role</label>
+      <select id="role-filter" class="select sm w-auto"></select>
+      <label class="sr-only" for="status-filter">Status</label>
+      <select id="status-filter" class="select sm w-auto">
+        <option value="">All statuses</option>
+        <option value="active">Active</option>
+        <option value="suspended">Suspended</option>
       </select>
+      <span class="spacer"></span>
+      <small class="muted" id="user-count"></small>
     </div>
 
-    <div id="tab-content" class="panel">
-      <!-- Data table dynamically loaded -->
-      <div class="muted">Loading users...</div>
+    <div class="panel flush">
+      <div id="tab-content"></div>
     </div>
   </div>
 
