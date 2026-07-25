@@ -20,7 +20,7 @@ was made, and *how the pieces link together*. Read the "Decisions" section first
 ### Done — do not redo
 - [x] Backend data layer, seed, auth, permissions, audit (`backend/src/`)
 - [x] All 32 server-side functions (fns 9-40) across 9 route modules
-- [x] Repeatable smoke suite — `npm run smoke`, **144 assertions**, self-reseeding
+- [x] Repeatable smoke suite — `npm run smoke`, **152 assertions**, self-reseeding
 - [x] Dev reseed endpoint so tests don't need a server restart
 - [x] **Static UI verifier — `node scripts/verify-ui.mjs`, 8 checks, all passing.**
       Run this after every UI change; see §9 for why it exists.
@@ -83,9 +83,9 @@ Every defect so far has been one of four shapes. Check each module for all four:
 no UI calls them yet, so the function is only half-delivered:
 - [x] ~~fn 29 — event create/edit/cancel, guest register, undo check-in~~ **done**
 - [x] ~~fn 33 — `GET /api/analytics/breakdown`~~ **done** (busiest hours + top services)
-- [ ] fn 12 — a change-password screen (`POST /api/auth/change-password`). Without
-      it, a user who has been force-reset can sign in but never clear
-      `mustResetPassword`. **This is a dead end for that user — fix it first.**
+- [x] ~~fn 12 — a change-password screen~~ **done.** `change-password.html`; login
+      redirects a force-reset user straight there, and it is reachable from the
+      sidebar. Covered end to end by the smoke suite.
 - [ ] fn 20 — holiday calendar: `PUT /api/branches/:id/holidays` (hours are wired, holidays are not)
 - [ ] fn 30 — template create/delete/preview (`POST`/`DELETE /api/notifications/templates`, `/preview`)
 - [ ] fn 31 — audience picker with live sizes (`GET /api/notifications/audiences`)
@@ -479,8 +479,15 @@ field names** — that is the one gap, and it is why Step 1 of §0 is a manual r
   per-page `<style>` blocks so the design system is the single source of truth.
   Made the fn 27 smoke assertion time-of-day independent (it was passing or
   failing depending on the hour). Backend 144/144, static UI 8/8.
-- **Next:** §0 Step 1 — audit the twelve remaining page controllers against their
-  route files for response-field mismatches.
+- **2026-07-25** — Rewrote `index.js` (was showing fabricated CSAT/staff numbers),
+  `events.js`, `permissions.js` (headers rendered "[object Object]"; save always
+  400'd) and `users.js` (invites always 400'd, impersonation silently did nothing).
+  Fixed the collection key in `audit.js` and `organizations.js`. Added the
+  change-password screen, closing the force-reset dead end. Added
+  `npm run shapes`. Backend 152/152, static UI 8/8.
+- **Next:** §0 Step 1 — audit the six remaining page controllers
+  (`notifications`, `branches`, `billing`, `appointments`, `reports`, `qguide`)
+  against their route files, using the four bug shapes listed there.
 
 ### Branch note
 Work is committed on **`backend-and-dashboard`** (tracked on `origin`). The

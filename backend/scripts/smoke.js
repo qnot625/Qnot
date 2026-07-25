@@ -707,6 +707,53 @@ section('Q-Guide admin (fns 39-40)');
     railsAudit.body.rows.length > 0 && railsAudit.body.rows[0].meta?.after?.enabled === true);
 }
 
+section('forced password reset → change password (fn 12 end to end)');
+{
+  // The flow the admin console drives: an admin force-resets a member, the
+  // member signs in with the temporary password and must then change it.
+  const reset = await call('POST', `/api/users/${davidId}/force-password-reset`, { token: tokens.admin });
+  ok('force reset issues a temporary password', reset.status === 200 && Boolean(reset.body.temporaryPassword));
+  const tempPassword = reset.body.temporaryPassword;
+
+  const oldPasswordLogin = await call('POST', '/api/auth/login', {
+    body: { email: 'd.chen@qnot.io', password: PASSWORD },
+  });
+  ok('the previous password no longer works', oldPasswordLogin.status === 401, `got ${oldPasswordLogin.status}`);
+
+  const tempLogin = await call('POST', '/api/auth/login', {
+    body: { email: 'd.chen@qnot.io', password: tempPassword },
+  });
+  ok('the temporary password signs in and flags mustResetPassword',
+    tempLogin.status === 200 && tempLogin.body.mustResetPassword === true,
+    `got ${tempLogin.status} mustResetPassword=${tempLogin.body?.mustResetPassword}`);
+
+  const tooShort = await call('POST', '/api/auth/change-password', {
+    token: tempLogin.body.token, body: { currentPassword: tempPassword, newPassword: 'short' },
+  });
+  ok('rejects a new password under 8 characters', tooShort.status === 400);
+
+  const wrongCurrent = await call('POST', '/api/auth/change-password', {
+    token: tempLogin.body.token, body: { currentPassword: 'not-it', newPassword: 'BrandNew123!' },
+  });
+  ok('rejects a wrong current password', wrongCurrent.status === 400);
+
+  const changed = await call('POST', '/api/auth/change-password', {
+    token: tempLogin.body.token, body: { currentPassword: tempPassword, newPassword: 'BrandNew123!' },
+  });
+  ok('changes the password and returns a fresh token',
+    changed.status === 200 && typeof changed.body.token === 'string');
+
+  const me = await call('GET', '/api/auth/me', { token: changed.body.token });
+  ok('the returned token is usable and the flag is cleared',
+    me.status === 200 && me.body.user.mustResetPassword === false,
+    `got ${me.status} mustResetPassword=${me.body?.user?.mustResetPassword}`);
+
+  const newLogin = await call('POST', '/api/auth/login', {
+    body: { email: 'd.chen@qnot.io', password: 'BrandNew123!' },
+  });
+  ok('the new password signs in', newLogin.status === 200);
+}
+
 section('tenant isolation');
 {
   const crossOrgUser = await call('GET', '/api/users/usr_registrar', { token: tokens.admin });

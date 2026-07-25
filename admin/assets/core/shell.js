@@ -121,9 +121,12 @@ export function renderAppShell(activePageId) {
               <small>${escapeHtml(user.orgName || (user.role === 'superadmin' ? 'All organizations' : 'Platform'))}</small>
             </div>
           </div>
-          <div class="row" style="justify-content: space-between;">
+          <div class="row between">
             ${roleBadge(user.role, user.roleLabel)}
-            <button id="logout-btn" class="btn secondary sm" title="Sign out">Sign out</button>
+            <div class="btn-group">
+              <a class="btn secondary sm" href="change-password.html" title="Change your password">Password</a>
+              <button type="button" id="logout-btn" class="btn secondary sm" title="Sign out">Sign out</button>
+            </div>
           </div>
         </div>
       </aside>

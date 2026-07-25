@@ -42,8 +42,12 @@ export function initLoginPage() {
       setSession(res, res.token);
       showToast(`Welcome back, ${res.user.name}`, 'success');
 
+      // A force-reset account must clear mustResetPassword before anything else,
+      // otherwise it is stuck with a temporary password it cannot change.
       if (res.mustResetPassword) {
-        showToast('Your password was reset by an administrator — please change it.', 'warn', 8000);
+        showToast('Your password was reset by an administrator — choose a new one.', 'warn', 8000);
+        setTimeout(() => location.replace('/change-password.html?forced=1'), 400);
+        return;
       }
       const next = params.get('next') || '/index.html';
       setTimeout(() => location.replace(next), 400);
