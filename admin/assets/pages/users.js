@@ -8,7 +8,7 @@ import { renderAppShell } from '../core/shell.js';
 import { renderTable } from '../core/table.js';
 import { openModal, confirmDestructive } from '../core/modal.js';
 import { showToast } from '../core/toast.js';
-import { escapeHtml, statusChip, roleBadge, avatarCell, fmtDateTime } from '../core/format.js';
+import { escapeHtml, statusChip, roleBadge, avatar, userCell, fmtDateTime } from '../core/format.js';
 
 let state = {
   users: [],
@@ -104,7 +104,7 @@ function renderUsersTable(container) {
     columns: [
       {
         label: 'User',
-        render: (u) => avatarCell(u.name, u.email),
+        render: (u) => userCell(u.name, u.email),
       },
       {
         label: 'Role',

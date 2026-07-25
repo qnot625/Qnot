@@ -28,7 +28,7 @@ async function loadAppointments() {
 
   try {
     const res = await api.get('/api/appointments');
-    appointments = res.appointments || [];
+    appointments = res.rows || res.appointments || [];
 
     renderTable({
       container,
@@ -36,12 +36,12 @@ async function loadAppointments() {
         { label: 'Customer', render: (a) => `<strong>${escapeHtml(a.customerName || 'Guest')}</strong><br><small class="muted">${escapeHtml(a.customerEmail || '')}</small>` },
         { label: 'Service', key: 'serviceName' },
         { label: 'Assigned Staff', key: 'staffName' },
-        { label: 'Scheduled Time', render: (a) => fmtDateTime(a.scheduledAt) },
+        { label: 'Scheduled Time', render: (a) => fmtDateTime(a.startsAt || a.scheduledAt) },
         { label: 'Status', render: (a) => statusChip(a.status, a.status) },
         {
           label: 'Actions',
           align: 'right',
-          render: (a) => a.status === 'scheduled' ? `
+          render: (a) => ['booked', 'scheduled'].includes(a.status) ? `
             <div style="display: flex; gap: 6px; justify-content: flex-end;">
               <button class="btn secondary sm reassign-btn" data-id="${a.id}">Reassign</button>
               <button class="btn danger sm cancel-app-btn" data-id="${a.id}">Cancel</button>

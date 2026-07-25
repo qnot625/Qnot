@@ -20,7 +20,10 @@ export async function initSession() {
 
   try {
     const data = await api.get('/api/auth/me', { toastError: false });
-    currentUser = data.user;
+    currentUser = {
+      ...data.user,
+      capabilities: data.permissions || data.user?.capabilities || {},
+    };
     return currentUser;
   } catch (err) {
     setToken(null);

@@ -45,8 +45,8 @@ async function loadData() {
       api.get('/api/branches'),
       api.get('/api/services'),
     ]);
-    state.branches = branchesRes.branches || [];
-    state.services = servicesRes.services || [];
+    state.branches = branchesRes.rows || branchesRes.branches || [];
+    state.services = servicesRes.rows || servicesRes.services || [];
 
     renderCurrentTab();
   } catch (err) {
@@ -72,7 +72,7 @@ function renderBranchesTable(container) {
       { label: 'Branch Name', render: (b) => `<strong>${escapeHtml(b.name)}</strong><br><small class="muted">${escapeHtml(b.city || b.address || '')}</small>` },
       { label: 'Timezone', key: 'timezone' },
       { label: 'Status', render: (b) => statusChip(b.status || 'active', b.status || 'active') },
-      { label: 'SLA (Wait)', render: (b) => fmtMinutes(b.queueRules?.targetWaitMin || 15) },
+      { label: 'SLA (Wait)', render: (b) => fmtMinutes(b.slaMinutes ?? b.queueRules?.targetWaitMin ?? 15) },
       {
         label: 'Actions',
         align: 'right',

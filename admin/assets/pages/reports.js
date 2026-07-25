@@ -25,7 +25,11 @@ async function loadNoShowReport() {
 
   try {
     const res = await api.get('/api/reports/no-shows');
-    const { overallRate = 0, totalAppointments = 0, noShows = 0, breakdownByService = [] } = res;
+    const summary = res.summary || {};
+    const overallRate = summary.noShowRatePct ?? res.overallRate ?? 0;
+    const totalAppointments = summary.totalAppointments ?? res.totalAppointments ?? 0;
+    const noShows = summary.totalNoShows ?? res.noShows ?? 0;
+    const breakdownByService = res.byService || res.breakdownByService || [];
 
     document.getElementById('noshow-rate').textContent = fmtPercent(overallRate);
     document.getElementById('total-no-shows').textContent = `${noShows} of ${totalAppointments} bookings`;
