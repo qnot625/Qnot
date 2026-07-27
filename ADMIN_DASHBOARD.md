@@ -24,8 +24,9 @@ was made, and *how the pieces link together*. Read the "Decisions" section first
 - [x] Dev reseed endpoint so tests don't need a server restart
 - [x] **Static UI verifier — `node scripts/verify-ui.mjs`, 8 checks, all passing.**
       Run this after every UI change; see §9 for why it exists.
-- [x] Core primitives (fns 1-8) + all 15 pages exist and are on one design system
-- [x] `queue.js` rewritten against the real API shape
+- [x] Core primitives (fns 1-8) + all 16 pages exist and are on one design system
+- [x] **All page controllers rewritten and verified against live response shapes**
+      (see Step 1 below for the six that were silently broken)
 
 ### The two verification commands
 ```bash
@@ -38,33 +39,28 @@ written, which is how the defects in §9 got in.
 
 ### Remaining work
 
-**Step 1 — audit each page controller against the real response shape.**
-This is the highest-value remaining task. `verify-ui.mjs` catches wrong *paths*
-but **not** wrong *field names*, so this needs a human reading each module beside
-the route that feeds it. Run `npm run shapes` first — it prints the real response
-shape of every endpoint, which is the reference to compare against.
+**Step 1 — audit each page controller against the real response shape. ✅ done.**
+`verify-ui.mjs` catches wrong *paths* but **not** wrong *field names*, so every
+module was read beside the route that feeds it, with `npm run shapes` (which
+prints the real response shape of every endpoint) as the reference.
 
-**Done — rewritten and verified against the API:**
+**All 16 page controllers now rewritten and verified against live API shapes:**
 `session.js`, `shell.js`, `table.js`, `login.js`, `accept-invite.js`,
-`queue.js`, `index.js`, `events.js`, `permissions.js`, `users.js`.
+`change-password.js`, `queue.js`, `index.js`, `events.js`, `permissions.js`,
+`users.js`, `audit.js`, `organizations.js`, `notifications.js`, `branches.js`,
+`billing.js`, `appointments.js`, `reports.js`, `qguide.js`.
 
-**Partly fixed — collection key corrected so data renders, remaining fields not
-yet audited:**
-- [ ] `audit.js` — was reading `res.entries`; now `res.rows`. Timestamp and actor
-      fields fixed too. Still to check: the "View Diff" button and `meta` rendering.
-- [ ] `organizations.js` — was reading `res.organizations`; now `res.rows`. Still
-      to check: the summary strip markup and the suspend/activate flows.
+The last six were the worst, and every one of them had a defect that failed
+**silently** — the page looked like it worked:
 
-**Not yet audited — read these next:**
-- [ ] `notifications.js` → `notifications.routes.js` (`rows`, `summary`,
-      `transportConfigured`; template create/preview and the audience picker are missing)
-- [ ] `branches.js` → `orgs.routes.js` (`rows`, `hours` as a per-day object,
-      `queueRules`; the holiday calendar is missing entirely)
-- [ ] `billing.js` → `orgs.routes.js` (`subscription`, `invoices`, `plans`, `totals`)
-- [ ] `appointments.js` → `appointments.routes.js` (`rows` is read correctly
-      already; check `counts`, and the bulk-reschedule `plan` / `dryRun` handling)
-- [ ] `reports.js` → `analytics.routes.js` (`summary`, `byBranch`, `byDay`, `repeatOffenders`)
-- [ ] `qguide.js` → `qguide.routes.js` (`series`, `totals`, `today`, `guardrails`)
+| Page | Defect | Symptom |
+|---|---|---|
+| `notifications.js` | read `res.templates` / `res.deliveries`, not `rows`; sent `body` where the API needs `message`; 2 of 3 audience options were not valid keys | both tabs empty; every broadcast 400'd |
+| `branches.js` | queue rules sent `targetWaitMin`/`alertWaitThresholdMin`, which the endpoint **ignores**; hours sent one `{open,close}` pair, not the required 7-day object; services omitted required `branchId` | "saved" and changed nothing; hours and service create always 400'd |
+| `billing.js` | read `activeUsers`/`activeBranches`/`inv.date` (none exist); offered a `growth` plan that isn't valid; sent `maxSeats` where the API takes `seats` | zeros against a fabricated cap; seat changes never applied |
+| `appointments.js` | sent `filterDate`, which is not a parameter — and the endpoint refuses unfiltered runs | bulk reschedule **always** failed |
+| `reports.js` | read `serviceName`/`total`/`rate`; rows are `{key,label,settled,noShows,ratePct}`; 2 of 6 export types weren't valid keys | breakdown blank; two exports 400'd |
+| `qguide.js` | read/wrote **`disallowedRoles`** where the API uses **`allowedRoles`** — the opposite meaning — plus `topicsBlocked` vs `blockedTopics`, and invented `todayCostCents`/`budgetCapCents` | guardrails blank, saving changed nothing, cost shown as a fabricated $0.00/$50.00 |
 
 ### The bug pattern to look for
 Every defect so far has been one of four shapes. Check each module for all four:
@@ -86,12 +82,17 @@ no UI calls them yet, so the function is only half-delivered:
 - [x] ~~fn 12 — a change-password screen~~ **done.** `change-password.html`; login
       redirects a force-reset user straight there, and it is reachable from the
       sidebar. Covered end to end by the smoke suite.
-- [ ] fn 20 — holiday calendar: `PUT /api/branches/:id/holidays` (hours are wired, holidays are not)
-- [ ] fn 30 — template create/delete/preview (`POST`/`DELETE /api/notifications/templates`, `/preview`)
-- [ ] fn 31 — audience picker with live sizes (`GET /api/notifications/audiences`)
-- [ ] fn 39 — `GET /api/qguide/usage/by-org` superadmin cost view unused
+- [x] ~~fn 20 — holiday calendar: `PUT /api/branches/:id/holidays`~~ **done.** Add/remove
+      dated closures with a reason, alongside a real 7-day hours editor.
+- [x] ~~fn 30 — template create/delete/preview~~ **done.** Preview renders
+      *server-side* via `POST /templates/:id/preview`, so what you see is what sends.
+- [x] ~~fn 31 — audience picker with live sizes~~ **done.** Sizes come from
+      `GET /audiences`; "Check reach" dry-runs before sending.
+- [x] ~~fn 39 — `GET /api/qguide/usage/by-org` cost view~~ **done.** Shown when the
+      caller holds `orgs.read` (mirroring the server's own gate, not a role check).
+- [x] ~~fn 26 — mark attendance~~ **done.** `PATCH /api/appointments/:id/status`
+      for checked-in / completed / no-show, which is what feeds the no-show report.
 - [ ] fn 17 — org create/edit (`POST /api/organizations`, `PATCH /api/organizations/:id`)
-- [ ] fn 26 — mark attendance (`PATCH /api/appointments/:id/status`) for no-show/completed
 - [ ] fn 9 — edit user details (`PATCH /api/users/:id`) and direct create (`POST /api/users`)
 
 **Step 3 — browser verification (not yet done).**
@@ -485,12 +486,21 @@ field names** — that is the one gap, and it is why Step 1 of §0 is a manual r
   Fixed the collection key in `audit.js` and `organizations.js`. Added the
   change-password screen, closing the force-reset dead end. Added
   `npm run shapes`. Backend 152/152, static UI 8/8.
-- **Next:** §0 Step 1 — audit the six remaining page controllers
-  (`notifications`, `branches`, `billing`, `appointments`, `reports`, `qguide`)
-  against their route files, using the four bug shapes listed there.
+- **2026-07-27** — Rewrote the final six controllers, completing §0 Step 1. Every
+  one had a defect that failed silently or 400'd on submit; the table in Step 1
+  lists them. Closed five function gaps in the process: the holiday calendar
+  (fn 20), template create/edit/delete + server-side preview (fn 30), the audience
+  picker with live reach (fn 31), the cross-tenant cost view (fn 39) and
+  attendance marking (fn 26). Verified each page's field names against
+  `npm run shapes` output rather than by reading routes alone. Backend 152/152,
+  static UI 8/8.
+- **Next:** §0 Step 3 — browser verification as the three roles. This is the only
+  remaining blocker to calling the console done, and it cannot be done from a
+  terminal. Then the two leftover function gaps (fn 17 org create/edit, fn 9 user
+  edit/direct create), both of which are additive rather than fixes.
 
 ### Branch note
 Work is committed on **`backend-and-dashboard`** (tracked on `origin`). The
-branch `Admin_Dashboard` still exists at `b066ba5` with none of this work on it —
-it was created first, then superseded. Delete it or rename the active branch, but
-don't assume `Admin_Dashboard` contains anything.
+short-lived `Admin_Dashboard` branch never carried any of this work — it sat at
+`b066ba5`, the same commit `main` points at — and was deleted on 2026-07-27, so
+nothing was lost. Don't recreate it expecting to find the dashboard there.

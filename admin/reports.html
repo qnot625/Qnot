@@ -3,60 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reports & Export — Q-NOT Admin</title>
+  <title>Reports &amp; Export — Q-NOT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body>
 
   <div id="page-container">
     <div class="top-strip">
-      <h2>Reports & Data Exports</h2>
+      <div>
+        <h2 class="mb-0">Reports</h2>
+        <small class="muted">No-show analysis and dataset exports</small>
+      </div>
+      <div class="top-strip-actions">
+        <label class="sr-only" for="report-range">Period</label>
+        <select class="select sm w-auto" id="report-range">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+          <option value="365">Last 12 months</option>
+        </select>
+      </div>
     </div>
 
-    <!-- Data Export Section -->
-    <div class="panel" style="margin-bottom: 24px;">
-      <h3>Export Dataset</h3>
-      <p class="muted">Export tenant records for audit or compliance reporting.</p>
-      
+    <!-- Function 35 — export. Types and formats are loaded from the API. -->
+    <section class="panel">
+      <div class="panel-head">
+        <h3 class="mb-0">Export a dataset</h3>
+      </div>
+      <p class="lede">Download tenant records for audit, compliance or offline analysis.</p>
       <div class="row mt-3">
-        <select id="export-type-select" class="select" style="width: 200px;">
-          <option value="users">Users List</option>
-          <option value="appointments">Appointments</option>
-          <option value="tickets">Queue Tickets</option>
-          <option value="events">Events & Guests</option>
-          <option value="audit">Audit Log</option>
-          <option value="notifications">Notification Deliveries</option>
-        </select>
-
-        <select id="export-format-select" class="select" style="width: 140px;">
-          <option value="csv">CSV Sheet</option>
-          <option value="json">JSON Object</option>
-          <option value="pdf">PDF Document</option>
-        </select>
-
-        <button id="export-trigger-btn" class="btn primary">📥 Export File</button>
+        <label class="sr-only" for="export-type-select">Dataset</label>
+        <select id="export-type-select" class="select sm w-auto"></select>
+        <label class="sr-only" for="export-format-select">Format</label>
+        <select id="export-format-select" class="select sm w-auto"></select>
+        <button type="button" id="export-trigger-btn" class="btn primary sm">Export</button>
       </div>
+      <p class="fine-print mt-3" id="export-columns"></p>
+    </section>
+
+    <!-- Function 28 — no-show report -->
+    <div class="kpi-grid" id="noshow-kpis"></div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head"><h3 class="mb-0">By service</h3></div>
+        <div id="noshow-by-service"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h3 class="mb-0">By branch</h3></div>
+        <div id="noshow-by-branch"></div>
+      </section>
     </div>
 
-    <!-- No-Show Analytics Section -->
-    <div class="panel">
-      <h3>No-Show Rate Analytics</h3>
-      
-      <div class="grid-4" style="margin: 16px 0;">
-        <div class="panel" style="flex: 1;">
-          <small class="muted">Overall No-Show Rate</small>
-          <div id="noshow-rate" style="font-size: 1.8rem; font-weight: 700; color: var(--purple); margin-top: 4px;">—</div>
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head"><h3 class="mb-0">By staff</h3></div>
+        <div id="noshow-by-staff"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <h3 class="mb-0">Repeat no-shows</h3>
         </div>
-        <div class="panel" style="flex: 1;">
-          <small class="muted">Total No-Shows</small>
-          <div id="total-no-shows" style="font-size: 1.4rem; font-weight: 600; margin-top: 4px;">—</div>
-        </div>
-      </div>
-
-      <h4>Breakdown by Service</h4>
-      <div id="noshow-report-host">
-        <div class="muted">Loading report...</div>
-      </div>
+        <div id="noshow-repeat"></div>
+      </section>
     </div>
   </div>
 

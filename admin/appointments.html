@@ -4,20 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Appointments — Q-NOT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body>
 
   <div id="page-container">
     <div class="top-strip">
-      <h2>Appointments Management</h2>
+      <div>
+        <h2 class="mb-0">Appointments</h2>
+        <small class="muted">Reassign, cancel, mark attendance and reschedule in bulk</small>
+      </div>
       <div class="top-strip-actions">
-        <button id="bulk-reschedule-btn" class="btn secondary">Bulk Reschedule</button>
+        <button type="button" id="bulk-reschedule-btn" class="btn secondary">Bulk reschedule</button>
       </div>
     </div>
 
-    <div id="appointments-table-host" class="panel">
-      <div class="muted">Loading appointments...</div>
+    <div id="status-counts" class="summary-strip mb-4"></div>
+
+    <div class="toolbar">
+      <label class="sr-only" for="appt-search">Search appointments</label>
+      <input type="search" id="appt-search" class="search-box sm" placeholder="Search customer name or email…">
+      <label class="sr-only" for="appt-scope">Period</label>
+      <select id="appt-scope" class="select sm w-auto">
+        <option value="upcoming" selected>Upcoming</option>
+        <option value="today">Today</option>
+        <option value="">All time</option>
+      </select>
+      <label class="sr-only" for="appt-status">Status</label>
+      <select id="appt-status" class="select sm w-auto"></select>
+      <label class="sr-only" for="appt-branch">Branch</label>
+      <select id="appt-branch" class="select sm w-auto"></select>
+      <span class="spacer"></span>
+      <small class="muted" id="appt-count"></small>
+    </div>
+
+    <div class="panel flush">
+      <div id="appointments-table-host"></div>
     </div>
   </div>
 

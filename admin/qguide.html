@@ -3,66 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Q-Guide AI Governance — Q-NOT Admin</title>
+  <title>Q-Guide AI — Q-NOT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body>
 
   <div id="page-container">
     <div class="top-strip">
-      <h2>Q-Guide AI Governance & Usage</h2>
+      <div>
+        <h2 class="mb-0">Q-Guide AI</h2>
+        <small class="muted">Usage, cost and what the assistant is allowed to do</small>
+      </div>
+      <div class="top-strip-actions">
+        <label class="sr-only" for="qg-range">Period</label>
+        <select class="select sm w-auto" id="qg-range">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+      </div>
     </div>
 
-    <!-- Usage & Cost Panel -->
-    <div id="qguide-usage-panel" style="margin-bottom: 24px;">
-      <div class="muted">Loading usage stats...</div>
-    </div>
+    <!-- Reflects the API's geminiKeyConfigured flag; never assumed. -->
+    <div id="qg-key-note" hidden></div>
+
+    <!-- Function 39 — usage and cost -->
+    <div class="kpi-grid" id="qguide-usage-panel"></div>
+
+    <section class="panel">
+      <div class="panel-head"><h3 class="mb-0">Daily requests</h3></div>
+      <div id="qg-usage-chart"></div>
+    </section>
+
+    <!-- Superadmin only: cross-tenant cost -->
+    <section class="panel hidden" id="qg-by-org-panel">
+      <div class="panel-head"><h3 class="mb-0">Cost by organization</h3></div>
+      <div id="qg-by-org"></div>
+    </section>
 
     <div class="grid-2">
-      <!-- Guardrails Configuration -->
-      <div class="panel">
-        <h3>AI Guardrail Rules</h3>
-        <p class="muted">Restrict topics and roles from invoking AI features.</p>
-        
-        <div id="guardrails-editor">
+      <!-- Function 40 — guardrails -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3 class="mb-0">Guardrails</h3>
+          <button type="button" id="save-guardrails-btn" class="btn primary sm">Save</button>
+        </div>
+        <div id="guardrails-editor"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h3 class="mb-0">Test a question</h3></div>
+        <p class="lede">Check whether a role would be allowed to ask something, without needing a Gemini key.</p>
+        <div class="stack">
           <div class="field">
-            <label>Blocked Topics (comma separated)</label>
-            <input type="text" id="blocked-topics-input" placeholder="e.g. medical_diagnosis, refund_override">
+            <label for="test-role-select">Ask as</label>
+            <select class="select" id="test-role-select"></select>
           </div>
-
           <div class="field">
-            <label>Disallowed Roles (comma separated)</label>
-            <input type="text" id="disallowed-roles-input" placeholder="e.g. receptionist">
+            <label for="test-topic-input">Question</label>
+            <input class="input" type="text" id="test-topic-input" placeholder="e.g. What are the staff salaries?">
           </div>
-
-          <button id="save-guardrails-btn" class="btn primary" style="margin-top: 12px;">Save Guardrail Settings</button>
+          <button type="button" id="test-guardrail-btn" class="btn secondary">Run test</button>
+          <div id="test-result-box" hidden></div>
         </div>
-      </div>
-
-      <!-- Guardrails Testing Tool -->
-      <div class="panel">
-        <h3>Test Guardrail Evaluator</h3>
-        <p class="muted">Test whether a topic or role would be blocked without calling Gemini.</p>
-
-        <div class="field">
-          <label>Topic / Prompt Intent</label>
-          <input type="text" id="test-topic-input" placeholder="e.g. medical_diagnosis">
-        </div>
-
-        <div class="field">
-          <label>Testing Role</label>
-          <select id="test-role-select" class="select">
-            <option value="receptionist">Receptionist</option>
-            <option value="branch_manager">Branch Manager</option>
-            <option value="org_admin">Org Admin</option>
-            <option value="superadmin">Superadmin</option>
-          </select>
-        </div>
-
-        <button id="test-guardrail-btn" class="btn secondary" style="margin-top: 12px;">Evaluate Rule</button>
-
-        <div id="test-result-box" style="margin-top: 16px; padding: 12px; border-radius: var(--r-sm);" hidden></div>
-      </div>
+      </section>
     </div>
   </div>
 

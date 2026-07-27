@@ -3,44 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Billing & Plan — Q-NOT Admin</title>
+  <title>Billing &amp; Plan — Q-NOT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body>
 
   <div id="page-container">
     <div class="top-strip">
-      <h2>Billing & Subscription</h2>
+      <div>
+        <h2 class="mb-0">Billing &amp; plan</h2>
+        <small class="muted" id="billing-org">—</small>
+      </div>
       <div class="top-strip-actions">
-        <button id="change-plan-btn" class="btn primary">Change Plan / Seats</button>
+        <button type="button" id="change-plan-btn" class="btn primary">Change plan or seats</button>
       </div>
     </div>
 
-    <div id="billing-content">
-      <div class="grid-auto">
-        <div class="panel">
-          <small class="muted">Current Plan</small>
-          <div id="plan-name" style="font-size: 1.4rem; font-weight: 700; margin: 4px 0;">—</div>
-          <div id="plan-status"></div>
-        </div>
+    <div id="billing-alert" hidden></div>
 
-        <div class="panel">
-          <small class="muted">Seat License Usage</small>
-          <div id="active-seats" style="font-size: 1.4rem; font-weight: 700; margin: 4px 0;">—</div>
-        </div>
+    <div class="kpi-grid" id="billing-kpis"></div>
 
-        <div class="panel">
-          <small class="muted">Branches Limit</small>
-          <div id="branch-count" style="font-size: 1.4rem; font-weight: 700; margin: 4px 0;">—</div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3>Invoice History</h3>
-        <div id="invoices-table">
-          <div class="muted">Loading invoices...</div>
-        </div>
-      </div>
+    <div class="panel flush">
+      <div class="panel-head"><h3 class="mb-0">Invoices</h3></div>
+      <div id="invoices-table"></div>
     </div>
   </div>
 
